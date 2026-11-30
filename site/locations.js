@@ -15,23 +15,23 @@ window.LOCATIONS = [
     region: "Aundair · Lake Galifar",
     amp: 0.04,
     lag: 3.0,
-    note: "Een zoetwatermeer: het getij is hier een fluistering van een paar centimeter. Wind en Lyrandar-weermagie verplaatsen meer water dan de manen. Parity Lake ademt via het Stanfield-kanaal gedempt mee."
+    note: "Een zoetwatermeer: het getij is hier een fluistering van een paar centimeter. Wind en Lyrandar-weermagie verplaatsen meer water dan de manen. Parity Lake ademt via het Stanfield Canal gedempt mee."
   },
   {
     id: "sharn",
     name: "Sharn",
-    region: "Breland · de Hilt, monding van de Dagger",
+    region: "Breland · The Hilt, monding van de Dagger River",
     amp: 1.10,
     lag: 1.8,
-    note: "De Hilt is een brede baai die het getij van de Donderzee opstuwt. Bij springtij staat het water hoog tegen de kades van Cliffside en Grayflood."
+    note: "The Hilt is een brede baai die het getij van de Thunder Sea opstuwt. Bij springtij staat het water hoog tegen de kades van Cliffside en Grayflood."
   },
   {
     id: "korranberg",
     name: "Korranberg",
-    region: "Zilargo · Donderzee, aan de voet van de Seawall",
+    region: "Zilargo · Thunder Sea, aan de voet van de Seawall Mountains",
     amp: 0.55,
     lag: 1.2,
-    note: "Een open kust aan de Donderzee met een gewoon, regelmatig getij."
+    note: "Een open kust aan de Thunder Sea met een gewoon, regelmatig getij."
   },
   {
     id: "pylas-maradal",
@@ -52,7 +52,7 @@ window.LOCATIONS = [
   {
     id: "stormhome",
     name: "Stormhome",
-    region: "Aundair · monding van de Scions Sound, Bittere Zee",
+    region: "Aundair · monding van de Scions Sound, Bitter Sea",
     amp: 0.75,
     lag: 5.2,
     note: "Tidewash, de laagste wijk, ligt pal aan het water. Lyrandar houdt de stormen weg, maar het getij laat zich niet temmen."

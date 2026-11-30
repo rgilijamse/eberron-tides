@@ -90,7 +90,7 @@
     const L = loc();
     $("dayTitle").innerHTML = dateLabel(state.year, state.month, state.day) +
       (kind ? `<span class="badge ${kind}">${kind}</span>` : "") +
-      (isMirrorMoon(dayN) ? `<span class="badge magic">Nacht van de Spiegelmaan</span>` : "");
+      (isMirrorMoon(dayN) ? `<span class="badge magic">Night of the Mirror Moon</span>` : "");
     $("locLine").textContent = `${L.name} · ${L.region}`;
     $("note").textContent = L.note;
 
