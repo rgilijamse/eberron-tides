@@ -67,17 +67,31 @@ window.LOCATIONS = [
     }
   },
   {
+    id: "kraken-bay",
+    name: "Kraken Bay",
+    amp: 3.20,
+    lag: 4.5,
+    region: {
+      nl: "Thunder Sea · voormalige vlootbasis van Cyre",
+      en: "Thunder Sea · former base of Cyre's fleets"
+    },
+    note: {
+      nl: "Een trechtervormige baai van precies de verkeerde lengte: het getij slingert hier op zoals in de Bay of Fundy, tot ruim tien meter bij springtij. Bij laagwater ligt de halve baai droog, en wat er dan tussen de wrakken rondkruipt, is bijna net zo vreemd als de Mournland.",
+      en: "A funnel-shaped bay of exactly the wrong length: the tide resonates here as in the Bay of Fundy, rising more than ten meters at spring tide. At low water half the bay runs dry, and what crawls among the wrecks then is nearly as strange as the Mournland."
+    }
+  },
+  {
     id: "cliffscrape",
     name: "Cliffscrape",
-    amp: 0.85,
+    amp: 2.40,
     lag: 4.0,
     region: {
       nl: "Lhazaar · zuidpunt van het vasteland",
       en: "Lhazaar · southern tip of the mainland"
     },
     note: {
-      nl: "Tussen de eilanden van de Lhazaar wringt het getij zich door nauwe zeegaten: verwacht sterke stroming rond halftij.",
-      en: "Among the Lhazaar islands the tide squeezes through narrow straits: expect strong currents around half tide."
+      nl: "Tussen de eilanden van de Lhazaar wordt het getij opgestuwd en door nauwe geulen geperst, zoals rond de Kanaaleilanden op aarde: bij springtij zo'n zeven tot acht meter verschil, met razende stroming rond halftij. Wie de geulen niet kent, vaart op het verkeerde uur.",
+      en: "Among the Lhazaar islands the tide piles up and is forced through narrow channels, as around the Channel Islands on Earth: seven to eight meters at spring tide, with racing currents around half tide. Those who don't know the channels sail at the wrong hour."
     }
   },
   {

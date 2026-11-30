@@ -40,7 +40,10 @@ Everything is in `site/locations.js`. Per place:
   an English (`en`) text
 
 The values are invented from the shape of the coast: a funnel-shaped bay amplifies the tide, an
-open coast gives an ordinary tide, a lake almost none.
+open coast gives an ordinary tide, a lake almost none. A bay roughly a quarter of a tidal
+wavelength long (around 250 km at 50 m depth) resonates and gets Bay of Fundy tides: see
+Kraken Bay. Archipelagos with narrow channels, like the Lhazaar islands around Cliffscrape, get
+large tides and strong currents.
 
 After a change: commit and push.
 
