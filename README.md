@@ -1,0 +1,34 @@
+# Getijden van Khorvaire
+
+Getijdenwijzer voor havens in Eberron, voor de Zeitgeist-campagne.
+Statische pagina: alle berekeningen draaien in de browser, er is geen backend.
+
+## Draaien
+
+Gehost op Cloudflare Pages, publiek op https://getijden.drakenraad.nl. Pages publiceert de map
+`site/` zoals die is: geen build-stap, geen framework. Elke push naar `main` staat binnen een minuut
+live; een andere branch krijgt een eigen preview-adres op `*.pages.dev`.
+
+`site/_headers` zet de headers die Pages meestuurt.
+
+Lokaal: open `site/index.html` direct in een browser.
+
+## Plaatsen toevoegen of aanpassen
+
+Alles staat in `site/locations.js`. Per plaats:
+
+- `amp`: halve getijslag in meters voor Zarantyr alleen (springtij is ongeveer 3,2 x amp)
+- `lag`: uren tussen de doorgang van de maan en hoogwater
+- `note`: toelichting voor de DM
+
+Na een wijziging: committen en pushen.
+
+## Delen
+
+De adresbalk onthoudt plaats, datum en magiefactor, bijvoorbeeld
+`#plaats=sharn&datum=1000-3-15`. Die link kun je zo naar de DM sturen.
+
+## Model
+
+Zie `site/tides.js` en "Over dit model" onderaan de pagina. Maancycli en startpunt
+komen uit de Eberron Cosmology / Calendar Tool van WotC (2004).
