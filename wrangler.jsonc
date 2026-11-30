@@ -1,0 +1,10 @@
+// Static assets only: no Worker script, Cloudflare serves site/ as it is.
+// _headers in site/ sets the response headers and is not served itself.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "eberron-tides",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./site"
+  }
+}

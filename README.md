@@ -5,11 +5,12 @@ Statische pagina: alle berekeningen draaien in de browser, er is geen backend.
 
 ## Draaien
 
-Gehost op Cloudflare Pages, publiek op https://getijden.drakenraad.nl. Pages publiceert de map
-`site/` zoals die is: geen build-stap, geen framework. Elke push naar `main` staat binnen een minuut
-live; een andere branch krijgt een eigen preview-adres op `*.pages.dev`.
+Gehost als Cloudflare Worker met alleen statische bestanden, publiek op
+https://getijden.drakenraad.nl. `wrangler.jsonc` wijst Cloudflare naar de map `site/`, die het
+publiceert zoals die is: geen build-stap, geen framework. Elke push naar `main` staat binnen een
+minuut live; een andere branch krijgt een eigen preview-adres.
 
-`site/_headers` zet de headers die Pages meestuurt.
+`site/_headers` zet de headers die Cloudflare meestuurt.
 
 Lokaal: open `site/index.html` direct in een browser.
 
