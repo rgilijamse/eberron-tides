@@ -2,11 +2,16 @@
   "use strict";
   const T = window.Tides;
   const LOCS = window.LOCATIONS;
+  const I18N = window.I18N;
   const $ = (id) => document.getElementById(id);
   const TAU = Math.PI * 2;
-  const DEFAULT = { loc: "passage", year: 1000, month: 1, day: 1, factor: 1 };
+  const browserLang = ((navigator.language || "nl").toLowerCase().startsWith("nl")) ? "nl" : "en";
+  const DEFAULT = { loc: "passage", year: 1000, month: 1, day: 1, factor: 1, lang: browserLang };
 
   const state = Object.assign({}, DEFAULT, loadState());
+  if (!I18N[state.lang]) state.lang = "nl";
+  const tr = () => I18N[state.lang];
+  const pick = (v) => (v && typeof v === "object") ? (v[state.lang] || v.nl || "") : (v || "");
 
   // ---------- opslag en URL ----------
   function loadState() {
@@ -22,12 +27,14 @@
       if (m) { out.year = +m[1]; out.month = +m[2]; out.day = +m[3]; }
     }
     if (h.get("magie")) out.factor = +h.get("magie");
+    const lang = h.get("taal") || h.get("lang");
+    if (lang === "nl" || lang === "en") out.lang = lang;
     return out;
   }
   function saveState() {
     try { localStorage.setItem("getijden", JSON.stringify(state)); } catch (e) { /* negeren */ }
     const h = `plaats=${state.loc}&datum=${state.year}-${state.month}-${state.day}` +
-      (state.factor !== 1 ? `&magie=${state.factor}` : "");
+      (state.factor !== 1 ? `&magie=${state.factor}` : "") + `&taal=${state.lang}`;
     history.replaceState(null, "", "#" + h);
   }
 
@@ -36,8 +43,8 @@
   function useCm() { return loc().amp * state.factor < 0.3; }
   function fmtHeight(units) {
     const m = units * loc().amp * state.factor;
-    if (useCm()) return (m * 100).toLocaleString("nl-NL", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " cm";
-    return m.toLocaleString("nl-NL", { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + " m";
+    if (useCm()) return (m * 100).toLocaleString(tr().locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " cm";
+    return m.toLocaleString(tr().locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + " m";
   }
   function fmtTime(t) {
     let mins = Math.round((t - Math.floor(t)) * 1440);
@@ -89,10 +96,10 @@
   function renderDay(dayN, kind) {
     const L = loc();
     $("dayTitle").innerHTML = dateLabel(state.year, state.month, state.day) +
-      (kind ? `<span class="badge ${kind}">${kind}</span>` : "") +
-      (isMirrorMoon(dayN) ? `<span class="badge magic">Night of the Mirror Moon</span>` : "");
-    $("locLine").textContent = `${L.name} · ${L.region}`;
-    $("note").textContent = L.note;
+      (kind ? `<span class="badge ${kind}">${tr()[kind]}</span>` : "") +
+      (isMirrorMoon(dayN) ? `<span class="badge magic">${tr().mirrorMoon}</span>` : "");
+    $("locLine").textContent = `${L.name} · ${pick(L.region)}`;
+    $("note").textContent = pick(L.note);
 
     // curve
     const W = 720, H = 230, padL = 52, padR = 22, padT = 14, padB = 26;
@@ -124,14 +131,14 @@
       const hx = x((e.t - dayN) * 24), hy = y(e.v);
       svg += `<circle cx="${hx}" cy="${hy}" r="4" fill="${e.kind === "HW" ? "#cfe6f7" : "#7d87a3"}"/>`;
       const ty = e.kind === "HW" ? hy - 9 : hy + 17;
-      svg += `<text x="${hx}" y="${ty}" fill="#e9e4d6" font-size="11.5" text-anchor="middle">${e.kind} ${fmtTime(e.t)}</text>`;
+      svg += `<text x="${hx}" y="${ty}" fill="#e9e4d6" font-size="11.5" text-anchor="middle">${e.kind === "HW" ? tr().hw : tr().lw} ${fmtTime(e.t)}</text>`;
     }
     $("curve").innerHTML = svg;
 
     const box = $("extremes"); box.innerHTML = "";
     for (const e of ex) {
       box.appendChild(el("div", { class: "ex " + e.kind.toLowerCase() },
-        `<div class="k">${e.kind === "HW" ? "HOOGWATER" : "LAAGWATER"}</div>
+        `<div class="k">${e.kind === "HW" ? tr().high : tr().low}</div>
          <div class="t">${fmtTime(e.t)}</div><div class="v">${fmtHeight(e.v)}</div>`));
     }
   }
@@ -151,9 +158,9 @@
       const full = T.fullOnDay(m, dayN);
       const share = (100 * m.weight / total);
       const shareTxt = share >= 1 ? Math.round(share) + "%" : "<1%";
-      box.appendChild(el("div", { class: "moon" + (full ? " full" : ""), title: `Cyclus ${m.period} dagen` },
+      box.appendChild(el("div", { class: "moon" + (full ? " full" : ""), title: tr().cycle(m.period) },
         moonSvg(m.color, g, 30) +
-        `<div><div class="n">${m.name}</div><div class="p">${full ? "vol vandaag" : T.phaseName(m, dayN)}</div>
+        `<div><div class="n">${m.name}</div><div class="p">${full ? tr().fullToday : tr().phases[T.phaseKey(m, dayN)]}</div>
          <div class="w">${shareTxt}</div></div>`));
     }
   }
@@ -191,20 +198,39 @@
       }
       const z = T.MOONS[0];
       const zFull = T.fullOnDay(z, r.n);
-      const zTxt = zFull ? "vol" : T.phaseName(z, r.n);
+      const zTxt = tr().phases[zFull ? "full" : T.phaseKey(z, r.n)];
       const w = Math.max(4, Math.round(70 * r.rng / maxRange));
-      const tr = el("tr", { class: "row" + (r.d === state.day ? " sel" : "") },
+      const rowEl = el("tr", { class: "row" + (r.d === state.day ? " sel" : "") },
         `<td>${r.d}</td><td class="dim">${T.weekday(state.month, r.d)}</td>${cells.join("")}
          <td><div class="bar" style="width:${w}px"></div></td>
          <td>${moonSvg(z.color, T.phaseFrac(z, r.n), 14)} <span class="dim">${zTxt}</span></td>
-         <td>${kind ? `<span class="badge ${kind}">${kind}</span>` : ""}</td>`);
-      tr.addEventListener("click", () => { state.day = r.d; render(); });
-      body.appendChild(tr);
+         <td>${kind ? `<span class="badge ${kind}">${tr()[kind]}</span>` : ""}</td>`);
+      rowEl.addEventListener("click", () => { state.day = r.d; render(); });
+      body.appendChild(rowEl);
     }
+  }
+
+  // ---------- vaste teksten ----------
+  function applyLanguage() {
+    const L = tr();
+    document.documentElement.lang = state.lang;
+    document.title = L.title;
+    document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = L[n.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-title]").forEach((n) => {
+      n.title = L[n.dataset.i18nTitle]; n.setAttribute("aria-label", L[n.dataset.i18nTitle]);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((n) => n.setAttribute("aria-label", L[n.dataset.i18nAria]));
+    const about = $("about"); about.innerHTML = "";
+    for (const p of L.about) about.appendChild(el("p", null, p));
+    document.querySelectorAll("[data-lang]").forEach((b) => {
+      const on = b.dataset.lang === state.lang;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
   }
 
   // ---------- alles ----------
   function render() {
+    applyLanguage();
     syncControls();
     saveState();
     const dayN = T.dayNumber(state.year, state.month, state.day);
@@ -232,6 +258,8 @@
   $("prev").addEventListener("click", () => shiftDay(-1));
   $("next").addEventListener("click", () => shiftDay(1));
   $("print").addEventListener("click", () => window.print());
+  document.querySelectorAll("[data-lang]").forEach((b) =>
+    b.addEventListener("click", () => { state.lang = b.dataset.lang; render(); }));
   document.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
     if (e.key === "ArrowLeft") shiftDay(-1);

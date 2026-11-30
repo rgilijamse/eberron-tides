@@ -62,21 +62,20 @@
     const f = sinceFull(moon, t) + 0.5;
     return f - Math.floor(f);
   }
-  const PHASE_NAMES = ["nieuw", "wassende sikkel", "eerste kwartier", "wassend",
-    "vol", "afnemend", "laatste kwartier", "afnemende sikkel"];
+  // Fase als sleutel; de vertaling staat in i18n.js.
   // Vol, nieuw en de kwartieren gelden binnen een dag van het exacte moment;
   // daartussen is de maan wassend of afnemend.
-  function phaseName(moon, t) {
+  function phaseKey(moon, t) {
     const g = phaseFrac(moon, t), P = moon.period;
     const near = (x) => Math.abs(g - x) * P < 1 || Math.abs(g - x - 1) * P < 1 || Math.abs(g - x + 1) * P < 1;
-    if (near(0)) return "nieuw";
-    if (near(0.5)) return "vol";
-    if (near(0.25)) return "eerste kwartier";
-    if (near(0.75)) return "laatste kwartier";
-    if (g < 0.25) return "wassende sikkel";
-    if (g < 0.5) return "wassend";
-    if (g < 0.75) return "afnemend";
-    return "afnemende sikkel";
+    if (near(0)) return "new";
+    if (near(0.5)) return "full";
+    if (near(0.25)) return "firstQuarter";
+    if (near(0.75)) return "lastQuarter";
+    if (g < 0.25) return "waxingCrescent";
+    if (g < 0.5) return "waxingGibbous";
+    if (g < 0.75) return "waningGibbous";
+    return "waningCrescent";
   }
   // Is de maan op deze dag vol (het moment van vol valt binnen de dag)?
   function fullOnDay(moon, dayN) {
@@ -126,7 +125,7 @@
     if (hi === -Infinity || lo === Infinity) return 0;
     return hi - lo;
   }
-  // Springtij / doodtij: lokaal maximum of minimum van de dagslag over +-3 dagen,
+  // Springtij / doodtij ("spring" / "neap"): lokaal maximum of minimum van de dagslag over +-3 dagen,
   // boven of onder het gemiddelde van de omliggende ~6 weken.
   function tideKind(dayN, lag, cache) {
     const r = (n) => {
@@ -147,14 +146,14 @@
     let sum = 0, n = 0;
     for (let k = -20; k <= 20; k += 4) { sum += r(dayN + k); n++; }
     const mean = sum / n;
-    if (isMax && me > mean) return "springtij";
-    if (isMin && me < mean) return "doodtij";
+    if (isMax && me > mean) return "spring";
+    if (isMin && me < mean) return "neap";
     return null;
   }
 
   root.Tides = {
-    MONTHS, WEEKDAYS, MOONS, SUN_WEIGHT, PHASE_NAMES,
-    dayNumber, dateFromDay, weekday, sinceFull, phaseFrac, phaseName, fullOnDay,
+    MONTHS, WEEKDAYS, MOONS, SUN_WEIGHT,
+    dayNumber, dateFromDay, weekday, sinceFull, phaseFrac, phaseKey, fullOnDay,
     level, extremes, dailyRange, tideKind
   };
 })(typeof window !== "undefined" ? window : globalThis);

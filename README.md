@@ -20,14 +20,16 @@ Alles staat in `site/locations.js`. Per plaats:
 
 - `amp`: halve getijslag in meters voor Zarantyr alleen (springtij is ongeveer 3,2 x amp)
 - `lag`: uren tussen de doorgang van de maan en hoogwater
-- `note`: toelichting voor de DM
+- `region` en `note`: ligging en toelichting voor de DM, elk met een Nederlandse (`nl`) en Engelse (`en`) tekst
+
+Teksten van de pagina zelf staan in `site/i18n.js`, ook per taal.
 
 Na een wijziging: committen en pushen.
 
 ## Delen
 
-De adresbalk onthoudt plaats, datum en magiefactor, bijvoorbeeld
-`#plaats=sharn&datum=1000-3-15`. Die link kun je zo naar de DM sturen.
+De adresbalk onthoudt plaats, datum, magiefactor en taal, bijvoorbeeld
+`#plaats=sharn&datum=1000-3-15&taal=en`. Zonder `taal` volgt de pagina de taal van de browser. Die link kun je zo naar de DM sturen.
 
 ## Model
 

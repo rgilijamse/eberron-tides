@@ -50,6 +50,11 @@
   button:hover, select:hover, input:hover { border-color: #46598c; }
   .nav { display: flex; gap: 6px; }
   .nav button { width: 36px; padding: 0; }
+  .lang { display: flex; }
+  .lang button { width: 44px; padding: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .lang button:first-child { border-radius: 8px 0 0 8px; }
+  .lang button:last-child { border-radius: 0 8px 8px 0; border-left: none; }
+  .lang button.on { background: #2c3a63; color: var(--accent); border-color: #46598c; }
   .grow { flex: 1; }
 
   .grid { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 16px; margin-top: 16px; }
@@ -62,8 +67,8 @@
     display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; margin-left: 8px;
     vertical-align: middle; font-family: var(--sans); font-style: normal; font-weight: 600;
   }
-  .badge.springtij { background: rgba(224,163,90,.18); color: var(--spring); border: 1px solid rgba(224,163,90,.45); }
-  .badge.doodtij { background: rgba(127,167,201,.15); color: var(--neap); border: 1px solid rgba(127,167,201,.4); }
+  .badge.spring { background: rgba(224,163,90,.18); color: var(--spring); border: 1px solid rgba(224,163,90,.45); }
+  .badge.neap { background: rgba(127,167,201,.15); color: var(--neap); border: 1px solid rgba(127,167,201,.4); }
   .badge.magic { background: rgba(196,160,255,.15); color: #cdb4ff; border: 1px solid rgba(196,160,255,.45); }
 
   svg.curve { width: 100%; height: auto; display: block; margin-top: 10px; }
@@ -116,42 +121,43 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Getijden van Khorvaire</h1>
-    <p>Twaalf manen, één zee. Een getijdenwijzer voor de havens van Eberron.</p>
+    <h1 data-i18n="title">Getijden van Khorvaire</h1>
+    <p data-i18n="tagline">Twaalf manen, één zee. Een getijdenwijzer voor de havens van Eberron.</p>
   </header>
 
   <div class="controls">
-    <label>Plaats <select id="loc"></select></label>
-    <label>Dag <select id="day"></select></label>
-    <label>Maand <select id="month"></select></label>
-    <label>Jaar (YK) <input id="year" type="number" step="1"></label>
+    <label><span data-i18n="place">Plaats</span> <select id="loc"></select></label>
+    <label><span data-i18n="day">Dag</span> <select id="day"></select></label>
+    <label><span data-i18n="month">Maand</span> <select id="month"></select></label>
+    <label><span data-i18n="year">Jaar (YK)</span> <input id="year" type="number" step="1"></label>
     <div class="nav">
-      <button id="prev" title="Vorige dag" aria-label="Vorige dag">‹</button>
-      <button id="next" title="Volgende dag" aria-label="Volgende dag">›</button>
+      <button id="prev" data-i18n-title="prevDay" title="Vorige dag" aria-label="Vorige dag">‹</button>
+      <button id="next" data-i18n-title="nextDay" title="Volgende dag" aria-label="Volgende dag">›</button>
     </div>
-    <label>Magiefactor
+    <label><span data-i18n="magic">Magiefactor</span>
       <select id="factor">
-        <option value="1">1× realistisch</option>
+        <option value="1" data-i18n="magic1">1× realistisch</option>
         <option value="2">2×</option>
-        <option value="5">5× sprookjesachtig</option>
-        <option value="10">10× legendarisch</option>
+        <option value="5" data-i18n="magic5">5× sprookjesachtig</option>
+        <option value="10" data-i18n="magic10">10× legendarisch</option>
       </select>
     </label>
     <div class="grow"></div>
-    <button id="print" class="noprint">Afdrukken</button>
+    <div class="lang noprint" role="group" aria-label="Taal / Language"><button id="lang-nl" data-lang="nl">NL</button><button id="lang-en" data-lang="en">EN</button></div>
+    <button id="print" class="noprint" data-i18n="print">Afdrukken</button>
   </div>
 
   <div class="grid">
     <section class="card">
       <h2 id="dayTitle"></h2>
       <div class="sub" id="locLine"></div>
-      <svg class="curve" id="curve" viewBox="0 0 720 230" role="img" aria-label="Getijdencurve"></svg>
+      <svg class="curve" id="curve" viewBox="0 0 720 230" role="img" data-i18n-aria="curveLabel" aria-label="Getijdencurve"></svg>
       <div class="extremes" id="extremes"></div>
       <p class="note" id="note"></p>
     </section>
     <section class="card">
-      <h2>De manen</h2>
-      <div class="sub">Stand om middernacht. Het percentage is het aandeel van die maan in het maangetij.</div>
+      <h2 data-i18n="moonsTitle">De manen</h2>
+      <div class="sub" data-i18n="moonsSub">Stand om middernacht. Het percentage is het aandeel van die maan in het maangetij.</div>
       <div class="moons" id="moons"></div>
     </section>
   </div>
@@ -159,28 +165,31 @@
   <section class="card month">
     <div class="month-head">
       <h2 id="monthTitle"></h2>
-      <span class="sub">Klik op een dag om hem te openen. De balk toont de getijslag van die dag.</span>
+      <span class="sub" data-i18n="monthSub">Klik op een dag om hem te openen. De balk toont de getijslag van die dag.</span>
     </div>
     <div class="scroll"><table>
       <thead><tr>
-        <th>Dag</th><th></th><th>HW</th><th></th><th>LW</th><th></th><th>HW</th><th></th><th>LW</th><th></th>
-        <th>Slag</th><th>Zarantyr</th><th></th>
+        <th data-i18n="day">Dag</th><th></th><th data-i18n="hw">HW</th><th></th><th data-i18n="lw">LW</th><th></th><th data-i18n="hw">HW</th><th></th><th data-i18n="lw">LW</th><th></th>
+        <th data-i18n="range">Slag</th><th>Zarantyr</th><th></th>
       </tr></thead>
       <tbody id="monthBody"></tbody>
     </table></div>
   </section>
 
   <details>
-    <summary>Over dit model</summary>
+    <summary data-i18n="aboutTitle">Over dit model</summary>
+    <div id="about">
     <p>De getijkracht van een maan groeit met haar massa en neemt af met de derde macht van haar afstand. Bij gelijke dichtheid komt dat neer op haar schijnbare grootte aan de hemel tot de derde macht. Met de canonieke diameters en afstanden levert Zarantyr ruim 80% van het getij en Olarune ongeveer 9%. Therendor, Dravago en Eyre doen samen zo'n 7%, de zeven verre manen nog geen procent. Het getij van Eberron is vooral het lied van de Storm Moon, met Olarune als tweede stem.</p>
     <p>Zouden de manen zo dicht zijn als onze eigen maan, dan trok Zarantyr zo'n 900 keer harder: getijden van honderden meters. Keith Baker oppert dat de manen misschien helemaal geen massa hebben. Dit model kiest het midden: bij magiefactor 1 trekt Zarantyr ongeveer zo hard als onze maan. De zon telt mee zoals op aarde.</p>
     <p>De maanstanden volgen de Eberron Cosmology / Calendar Tool van Wizards of the Coast: elke maan heeft een cyclus van een vast aantal weken, en alle manen waren tegelijk vol op 1 Zarantyr −2202. Daardoor is Rhaan vol op 15 Therendor 1000, de Night of the Mirror Moon in Passage.</p>
     <p>Hoe hoog het water per plaats komt en hoe laat hoogwater valt, is verzonnen op basis van de kust: een trechtervormige baai versterkt het getij, een open kust geeft een gewoon getij, een meer bijna niets. De manen draaien in dit model boven de evenaar, dus elke dag kent twee bijna gelijke hoogwaters. Tijden zijn plaatselijke zonnetijd. Wind, stormen en Lyrandar-weermagie kunnen het water nog flink verschuiven.</p>
+    </div>
   </details>
 
-  <footer>Fanwerk voor een Eberron-campagne. Eberron is van Wizards of the Coast.</footer>
+  <footer data-i18n="footer">Fanwerk voor een Eberron-campagne. Eberron is van Wizards of the Coast.</footer>
 </div>
 
+<script src="i18n.js"></script>
 <script src="tides.js"></script>
 <script src="locations.js"></script>
 <script src="app.js"></script>

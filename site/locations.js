@@ -1,9 +1,10 @@
 // Kustplaatsen. Voeg hier een plaats toe om hem in de pagina te krijgen.
 //
-// amp  : halve getijslag in meters voor Zarantyr alleen, bij magiefactor 1.
-//        De slag bij springtij is ongeveer 3,2 x amp, bij doodtij ongeveer 1 x amp.
-// lag  : uren tussen de doorgang van een maan (of de zon) en hoogwater ter plaatse.
-// note : korte toelichting voor de DM.
+// amp    : halve getijslag in meters voor Zarantyr alleen, bij magiefactor 1.
+//          De slag bij springtij is ongeveer 3,2 x amp, bij doodtij ongeveer 1 x amp.
+// lag    : uren tussen de doorgang van een maan (of de zon) en hoogwater ter plaatse.
+// region : ligging, per taal (nl, en).
+// note   : korte toelichting voor de DM, per taal (nl, en).
 //
 // Alle waarden zijn verzonnen op basis van de geografie: een trechtervormige baai
 // versterkt het getij, een open kust geeft een gewoon getij, een meer bijna niets.
@@ -12,65 +13,113 @@ window.LOCATIONS = [
   {
     id: "passage",
     name: "Passage",
-    region: "Aundair · Lake Galifar",
     amp: 0.04,
     lag: 3.0,
-    note: "Een zoetwatermeer: het getij is hier een fluistering van een paar centimeter. Wind en Lyrandar-weermagie verplaatsen meer water dan de manen. Parity Lake ademt via het Stanfield Canal gedempt mee."
+    region: {
+      nl: "Aundair · Lake Galifar",
+      en: "Aundair · Lake Galifar"
+    },
+    note: {
+      nl: "Een zoetwatermeer: het getij is hier een fluistering van een paar centimeter. Wind en Lyrandar-weermagie verplaatsen meer water dan de manen. Parity Lake ademt via het Stanfield Canal gedempt mee.",
+      en: "A freshwater lake: the tide here is a whisper of a few centimeters. Wind and Lyrandar weather magic move more water than the moons do. Parity Lake breathes along, muffled, through the Stanfield Canal."
+    }
   },
   {
     id: "sharn",
     name: "Sharn",
-    region: "Breland · The Hilt, monding van de Dagger River",
     amp: 1.10,
     lag: 1.8,
-    note: "The Hilt is een brede baai die het getij van de Thunder Sea opstuwt. Bij springtij staat het water hoog tegen de kades van Cliffside en Grayflood."
+    region: {
+      nl: "Breland · The Hilt, monding van de Dagger River",
+      en: "Breland · The Hilt, mouth of the Dagger River"
+    },
+    note: {
+      nl: "The Hilt is een brede baai die het getij van de Thunder Sea opstuwt. Bij springtij staat het water hoog tegen de kades van Cliffside en Grayflood.",
+      en: "The Hilt is a broad bay that piles up the tide of the Thunder Sea. At spring tide the water stands high against the quays of Cliffside and Grayflood."
+    }
   },
   {
     id: "korranberg",
     name: "Korranberg",
-    region: "Zilargo · Thunder Sea, aan de voet van de Seawall Mountains",
     amp: 0.55,
     lag: 1.2,
-    note: "Een open kust aan de Thunder Sea met een gewoon, regelmatig getij."
+    region: {
+      nl: "Zilargo · Thunder Sea, aan de voet van de Seawall Mountains",
+      en: "Zilargo · Thunder Sea, at the foot of the Seawall Mountains"
+    },
+    note: {
+      nl: "Een open kust aan de Thunder Sea met een gewoon, regelmatig getij.",
+      en: "An open coast on the Thunder Sea with an ordinary, regular tide."
+    }
   },
   {
     id: "pylas-maradal",
     name: "Pylas Maradal",
-    region: "Valenar · zuidkust",
     amp: 0.65,
     lag: 0.6,
-    note: "Het vroegere Southport. Open kust; het getij komt hier vroeg, kort na de doorgang van Zarantyr."
+    region: {
+      nl: "Valenar · zuidkust",
+      en: "Valenar · southern coast"
+    },
+    note: {
+      nl: "Het vroegere Southport. Open kust; het getij komt hier vroeg, kort na de doorgang van Zarantyr.",
+      en: "Formerly Southport. An open coast; the tide comes early here, shortly after Zarantyr passes overhead."
+    }
   },
   {
     id: "cliffscrape",
     name: "Cliffscrape",
-    region: "Lhazaar · zuidpunt van het vasteland",
     amp: 0.85,
     lag: 4.0,
-    note: "Tussen de eilanden van de Lhazaar wringt het getij zich door nauwe zeegaten: verwacht sterke stroming rond halftij."
+    region: {
+      nl: "Lhazaar · zuidpunt van het vasteland",
+      en: "Lhazaar · southern tip of the mainland"
+    },
+    note: {
+      nl: "Tussen de eilanden van de Lhazaar wringt het getij zich door nauwe zeegaten: verwacht sterke stroming rond halftij.",
+      en: "Among the Lhazaar islands the tide squeezes through narrow straits: expect strong currents around half tide."
+    }
   },
   {
     id: "stormhome",
     name: "Stormhome",
-    region: "Aundair · monding van de Scions Sound, Bitter Sea",
     amp: 0.75,
     lag: 5.2,
-    note: "Tidewash, de laagste wijk, ligt pal aan het water. Lyrandar houdt de stormen weg, maar het getij laat zich niet temmen."
+    region: {
+      nl: "Aundair · monding van de Scions Sound, Bitter Sea",
+      en: "Aundair · mouth of the Scions Sound, Bitter Sea"
+    },
+    note: {
+      nl: "Tidewash, de laagste wijk, ligt pal aan het water. Lyrandar houdt de stormen weg, maar het getij laat zich niet temmen.",
+      en: "Tidewash, the lowest ward, lies right at the water's edge. Lyrandar keeps the storms away, but the tide will not be tamed."
+    }
   },
   {
     id: "thaliost",
     name: "Thaliost",
-    region: "Thrane · Scions Sound",
     amp: 0.45,
     lag: 9.5,
-    note: "De getijgolf doet uren over de tocht de Sound op, dus hoogwater komt hier laat. Het water is brak tot zoet."
+    region: {
+      nl: "Thrane · Scions Sound",
+      en: "Thrane · Scions Sound"
+    },
+    note: {
+      nl: "De getijgolf doet uren over de tocht de Sound op, dus hoogwater komt hier laat. Het water is brak tot zoet.",
+      en: "The tidal wave takes hours to travel up the Sound, so high water comes late here. The water is brackish to fresh."
+    }
   },
   {
     id: "crescent-bay",
     name: "Crescent Bay (Yrlag)",
-    region: "Shadow Marches · westkust",
     amp: 1.30,
     lag: 2.6,
-    note: "Een wijde baai aan de westkust, vol onnatuurlijke rovers. Bij springtij valt een brede strook droog. Geen plek om te wandelen."
+    region: {
+      nl: "Shadow Marches · westkust",
+      en: "Shadow Marches · western coast"
+    },
+    note: {
+      nl: "Een wijde baai aan de westkust, vol onnatuurlijke rovers. Bij springtij valt een brede strook droog. Geen plek om te wandelen.",
+      en: "A wide bay on the western coast, full of unnatural predators. At spring tide a broad strip falls dry. Not a place for a stroll."
+    }
   }
 ];
