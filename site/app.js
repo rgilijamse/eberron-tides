@@ -216,17 +216,17 @@
     const M = window.MAP, L = tr();
     let s = `<defs><pattern id="ash" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
       <line x1="0" y1="0" x2="0" y2="2.4" class="ash-line"/></pattern></defs>`;
-    s += `<rect class="sea" x="0" y="0" width="200" height="140" rx="3"/>`;
-    s += `<path class="land" d="${M.land}"/>`;
+    s += `<rect class="sea" x="0" y="0" width="200" height="130" rx="3"/>`;
     for (const d of M.islands) s += `<path class="land" d="${d}"/>`;
+    s += `<path class="land" d="${M.land}"/>`;
     s += `<path class="mourn" d="${M.mournland}"/><path class="mourn-hatch" d="${M.mournland}" fill="url(#ash)"/>`;
     for (const d of M.rivers) s += `<path class="river" d="${d}"/>`;
-    s += `<path class="lake" d="${M.galifar}"/><path class="lake" d="${M.sound}"/>`;
-    for (const [x, y] of M.mountains) s += `<path class="mtn" d="M${x - 2},${y + 1.5} L${x},${y - 1.8} L${x + 2},${y + 1.5}"/>`;
+    for (const d of M.sound) s += `<path class="sound" d="${d}"/>`;
+    for (const d of M.lakes) s += `<path class="lake" d="${d}"/>`;
+    for (const [x, y] of M.mountains) s += `<path class="mtn" d="M${x - 1.6},${y + 1.2} L${x},${y - 1.5} L${x + 1.6},${y + 1.2}"/>`;
     for (const [name, x, y] of M.regions) s += `<text class="region" x="${x}" y="${y}" text-anchor="middle">${name}</text>`;
-    s += `<text class="lake-label" x="64" y="59.5" text-anchor="middle">Lake Galifar</text>`;
-    s += `<text class="lake-label" x="111" y="49">Scions Sound</text>`;
-    s += `<text class="mourn-label" x="110" y="69" text-anchor="middle">Mournland</text>`;
+    for (const [name, x, y] of M.waterLabels) s += `<text class="lake-label" x="${x}" y="${y}" text-anchor="middle">${name}</text>`;
+    s += `<text class="mourn-label" x="${M.mournLabel[0]}" y="${M.mournLabel[1]}" text-anchor="middle">Mournland</text>`;
     for (const [name, x, y, rot] of M.seas)
       s += `<text class="sea-label" transform="translate(${x} ${y}) rotate(${rot})" text-anchor="middle">${name}</text>`;
     for (const p of LOCS) {

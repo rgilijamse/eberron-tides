@@ -17,7 +17,7 @@ window.LOCATIONS = [
     name: "Passage",
     amp: 0.04,
     lag: 3.0,
-    map: { x: 72, y: 48 },
+    map: { x: 71.8, y: 57.2 },
     region: {
       nl: "Aundair · Lake Galifar",
       en: "Aundair · Lake Galifar"
@@ -32,7 +32,7 @@ window.LOCATIONS = [
     name: "Sharn",
     amp: 1.10,
     lag: 1.8,
-    map: { x: 79, y: 114, label: "left" },
+    map: { x: 47.8, y: 107.4, label: "left" },
     region: {
       nl: "Breland · The Hilt, monding van de Dagger River",
       en: "Breland · The Hilt, mouth of the Dagger River"
@@ -47,7 +47,7 @@ window.LOCATIONS = [
     name: "Korranberg",
     amp: 0.55,
     lag: 1.2,
-    map: { x: 96, y: 119, label: "below" },
+    map: { x: 84.8, y: 115.3, label: "below" },
     region: {
       nl: "Zilargo · Thunder Sea, aan de voet van de Seawall Mountains",
       en: "Zilargo · Thunder Sea, at the foot of the Seawall Mountains"
@@ -62,7 +62,7 @@ window.LOCATIONS = [
     name: "Pylas Maradal",
     amp: 0.65,
     lag: 0.6,
-    map: { x: 140, y: 113 },
+    map: { x: 129.6, y: 106.6 },
     region: {
       nl: "Valenar · zuidkust",
       en: "Valenar · southern coast"
@@ -77,7 +77,7 @@ window.LOCATIONS = [
     name: "Kraken Bay",
     amp: 3.20,
     lag: 4.5,
-    map: { x: 122, y: 106, label: "below" },
+    map: { x: 117.4, y: 106.6, label: "above" },
     region: {
       nl: "Thunder Sea · voormalige vlootbasis van Cyre",
       en: "Thunder Sea · former base of Cyre's fleets"
@@ -92,10 +92,10 @@ window.LOCATIONS = [
     name: "Cliffscrape",
     amp: 2.40,
     lag: 4.0,
-    map: { x: 166, y: 92, label: "left" },
+    map: { x: 169.2, y: 60.5, label: "left" },
     region: {
-      nl: "Lhazaar · zuidpunt van het vasteland",
-      en: "Lhazaar · southern tip of the mainland"
+      nl: "Lhazaar · oostkust, ten oosten van de Mror Holds",
+      en: "Lhazaar · eastern coast, east of the Mror Holds"
     },
     note: {
       nl: "Tussen de eilanden van de Lhazaar wordt het getij opgestuwd en door nauwe geulen geperst, zoals rond de Kanaaleilanden op aarde: bij springtij zo'n zeven tot acht meter verschil, met razende stroming rond halftij. Wie de geulen niet kent, vaart op het verkeerde uur.",
@@ -107,7 +107,7 @@ window.LOCATIONS = [
     name: "Stormhome",
     amp: 0.75,
     lag: 5.2,
-    map: { x: 102, y: 10.5, label: "right" },
+    map: { x: 97.4, y: 27.8, label: "above" },
     region: {
       nl: "Aundair · monding van de Scions Sound, Bitter Sea",
       en: "Aundair · mouth of the Scions Sound, Bitter Sea"
@@ -122,7 +122,7 @@ window.LOCATIONS = [
     name: "Thaliost",
     amp: 0.45,
     lag: 9.5,
-    map: { x: 90.5, y: 36.5, label: "left" },
+    map: { x: 99.6, y: 45.7, label: "left" },
     region: {
       nl: "Thrane · Scions Sound",
       en: "Thrane · Scions Sound"
@@ -137,7 +137,7 @@ window.LOCATIONS = [
     name: "Crescent Bay (Yrlag)",
     amp: 1.30,
     lag: 2.6,
-    map: { x: 13, y: 73 },
+    map: { x: 21.8, y: 52.4 },
     region: {
       nl: "Shadow Marches · westkust",
       en: "Shadow Marches · western coast"
