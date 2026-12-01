@@ -27,6 +27,7 @@ Locally: open `site/index.html` directly in a browser.
 | `site/app.js` | User interface |
 | `site/tides.js` | The tide and moon-phase model |
 | `site/locations.js` | Coastal places and their tide parameters |
+| `site/map.js` | Geometry of the map: coastline, islands, lakes, rivers, mountains, labels |
 | `site/i18n.js` | Page texts in Dutch (`nl`) and English (`en`) |
 
 ## Adding or changing places

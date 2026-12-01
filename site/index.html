@@ -80,20 +80,26 @@
   .ex.hw .k { color: var(--water); }
 
   .side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-  svg.map { width: 100%; height: auto; display: block; margin-top: 8px; }
-  .map .sea { fill: #13203d; }
-  .map .land { fill: #26314f; stroke: #3d4c78; stroke-width: .6; }
-  .map .lake { fill: #13203d; stroke: #3d4c78; stroke-width: .4; }
-  .map .sea-label { fill: #4f6390; font: italic 5px var(--serif); letter-spacing: .4px; }
-  .map .lake-label { fill: #5d6f99; font: italic 3.6px var(--serif); }
+  svg.map { width: 100%; height: auto; display: block; margin-top: 8px; border-radius: 6px; }
+  .map .sea { fill: #142242; }
+  .map .land { fill: #2a3556; stroke: #4a5b8c; stroke-width: .45; }
+  .map .mourn { fill: #3a3346; }
+  .map .ash-line { stroke: #6b5f80; stroke-width: .35; }
+  .map .lake { fill: #1b2b55; }
+  .map .river { fill: none; stroke: #3f5a8c; stroke-width: .5; }
+  .map .mtn { fill: none; stroke: #6f7ea8; stroke-width: .45; stroke-linejoin: round; }
+  .map .region { fill: #8792b3; font: 600 3px var(--sans); letter-spacing: .5px; text-transform: uppercase; opacity: .8; }
+  .map .sea-label { fill: #5d72a3; font: italic 4.4px var(--serif); letter-spacing: .5px; }
+  .map .lake-label { fill: #7184b3; font: italic 2.8px var(--serif); }
+  .map .mourn-label { fill: #a493bd; font: italic 3.2px var(--serif); }
   .map .place { cursor: pointer; outline: none; }
-  .map .place circle.dot { fill: #9fc5e3; stroke: #0e1424; stroke-width: .8; transition: r .15s; }
+  .map .place circle.dot { fill: #e9e4d6; stroke: #0e1424; stroke-width: .6; }
   .map .place circle.halo { fill: transparent; }
-  .map .place text { fill: #cfd5e6; font: 4.4px var(--sans); paint-order: stroke; stroke: #1a2440; stroke-width: 1.2px; stroke-linejoin: round; }
-  .map .place:hover circle.dot, .map .place:focus-visible circle.dot { fill: #fff; }
-  .map .place:focus-visible text { fill: #fff; }
-  .map .place.on circle.dot { fill: var(--accent); r: 3.2; }
-  .map .place.on text { fill: var(--accent); font-weight: 600; }
+  .map .place text { fill: #f1ecdf; font: 600 3.6px var(--sans); paint-order: stroke; stroke: #1a2440; stroke-width: 1px; stroke-linejoin: round; }
+  .map .place:hover circle.dot, .map .place:focus-visible circle.dot { fill: #fff; r: 2.2; }
+  .map .place:hover text, .map .place:focus-visible text { fill: #fff; }
+  .map .place.on circle.dot { fill: var(--accent); r: 2.4; }
+  .map .place.on text { fill: var(--accent); }
   .moons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; margin-top: 10px; }
   .moon { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.25; }
   .moon svg { flex: none; }
@@ -198,6 +204,7 @@
   </div>
 
   <div class="grid">
+    <div class="side">
     <section class="card">
       <h2 id="dayTitle"></h2>
       <div class="sub" id="locLine"></div>
@@ -205,12 +212,13 @@
       <div class="extremes" id="extremes"></div>
       <p class="note" id="note"></p>
     </section>
-    <div class="side">
     <section class="card noprint">
       <h2 data-i18n="mapTitle">Kaart</h2>
       <div class="sub" data-i18n="mapSub">Schematisch, niet op schaal. Klik op een plaats.</div>
       <svg class="map" id="map" viewBox="0 0 200 140" role="group" aria-label="Khorvaire"></svg>
     </section>
+    </div>
+    <div class="side">
     <section class="card">
       <h2 data-i18n="moonsTitle">De manen</h2>
       <div class="sub" data-i18n="moonsSub">Stand om middernacht. Het percentage is het aandeel van die maan in het maangetij.</div>
@@ -249,6 +257,7 @@
 <script src="i18n.js"></script>
 <script src="tides.js"></script>
 <script src="locations.js"></script>
+<script src="map.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
