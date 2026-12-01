@@ -79,6 +79,21 @@
   .ex .v { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .ex.hw .k { color: var(--water); }
 
+  .side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  svg.map { width: 100%; height: auto; display: block; margin-top: 8px; }
+  .map .sea { fill: #13203d; }
+  .map .land { fill: #26314f; stroke: #3d4c78; stroke-width: .6; }
+  .map .lake { fill: #13203d; stroke: #3d4c78; stroke-width: .4; }
+  .map .sea-label { fill: #4f6390; font: italic 5px var(--serif); letter-spacing: .4px; }
+  .map .lake-label { fill: #5d6f99; font: italic 3.6px var(--serif); }
+  .map .place { cursor: pointer; outline: none; }
+  .map .place circle.dot { fill: #9fc5e3; stroke: #0e1424; stroke-width: .8; transition: r .15s; }
+  .map .place circle.halo { fill: transparent; }
+  .map .place text { fill: #cfd5e6; font: 4.4px var(--sans); paint-order: stroke; stroke: #1a2440; stroke-width: 1.2px; stroke-linejoin: round; }
+  .map .place:hover circle.dot, .map .place:focus-visible circle.dot { fill: #fff; }
+  .map .place:focus-visible text { fill: #fff; }
+  .map .place.on circle.dot { fill: var(--accent); r: 3.2; }
+  .map .place.on text { fill: var(--accent); font-weight: 600; }
   .moons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; margin-top: 10px; }
   .moon { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.25; }
   .moon svg { flex: none; }
@@ -190,11 +205,18 @@
       <div class="extremes" id="extremes"></div>
       <p class="note" id="note"></p>
     </section>
+    <div class="side">
+    <section class="card noprint">
+      <h2 data-i18n="mapTitle">Kaart</h2>
+      <div class="sub" data-i18n="mapSub">Schematisch, niet op schaal. Klik op een plaats.</div>
+      <svg class="map" id="map" viewBox="0 0 200 140" role="group" aria-label="Khorvaire"></svg>
+    </section>
     <section class="card">
       <h2 data-i18n="moonsTitle">De manen</h2>
       <div class="sub" data-i18n="moonsSub">Stand om middernacht. Het percentage is het aandeel van die maan in het maangetij.</div>
       <div class="moons" id="moons"></div>
     </section>
+    </div>
   </div>
 
   <section class="card month">

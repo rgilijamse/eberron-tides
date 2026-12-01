@@ -3,6 +3,8 @@
 // amp    : halve getijslag in meters voor Zarantyr alleen, bij magiefactor 1.
 //          De slag bij springtij is ongeveer 3,2 x amp, bij doodtij ongeveer 1 x amp.
 // lag    : uren tussen de doorgang van een maan (of de zon) en hoogwater ter plaatse.
+// map    : positie op de schematische kaart (x 0-200, y 0-140), niet op schaal;
+//          label (optioneel): "left", "right" (standaard), "above" of "below".
 // region : ligging, per taal (nl, en).
 // note   : korte toelichting voor de DM, per taal (nl, en).
 //
@@ -15,6 +17,7 @@ window.LOCATIONS = [
     name: "Passage",
     amp: 0.04,
     lag: 3.0,
+    map: { x: 70, y: 47 },
     region: {
       nl: "Aundair · Lake Galifar",
       en: "Aundair · Lake Galifar"
@@ -29,6 +32,7 @@ window.LOCATIONS = [
     name: "Sharn",
     amp: 1.10,
     lag: 1.8,
+    map: { x: 76, y: 114, label: "left" },
     region: {
       nl: "Breland · The Hilt, monding van de Dagger River",
       en: "Breland · The Hilt, mouth of the Dagger River"
@@ -43,6 +47,7 @@ window.LOCATIONS = [
     name: "Korranberg",
     amp: 0.55,
     lag: 1.2,
+    map: { x: 93, y: 120, label: "below" },
     region: {
       nl: "Zilargo · Thunder Sea, aan de voet van de Seawall Mountains",
       en: "Zilargo · Thunder Sea, at the foot of the Seawall Mountains"
@@ -57,6 +62,7 @@ window.LOCATIONS = [
     name: "Pylas Maradal",
     amp: 0.65,
     lag: 0.6,
+    map: { x: 136, y: 113 },
     region: {
       nl: "Valenar · zuidkust",
       en: "Valenar · southern coast"
@@ -71,6 +77,7 @@ window.LOCATIONS = [
     name: "Kraken Bay",
     amp: 3.20,
     lag: 4.5,
+    map: { x: 120, y: 118, label: "below" },
     region: {
       nl: "Thunder Sea · voormalige vlootbasis van Cyre",
       en: "Thunder Sea · former base of Cyre's fleets"
@@ -85,6 +92,7 @@ window.LOCATIONS = [
     name: "Cliffscrape",
     amp: 2.40,
     lag: 4.0,
+    map: { x: 167, y: 86, label: "left" },
     region: {
       nl: "Lhazaar · zuidpunt van het vasteland",
       en: "Lhazaar · southern tip of the mainland"
@@ -99,6 +107,7 @@ window.LOCATIONS = [
     name: "Stormhome",
     amp: 0.75,
     lag: 5.2,
+    map: { x: 100, y: 15 },
     region: {
       nl: "Aundair · monding van de Scions Sound, Bitter Sea",
       en: "Aundair · mouth of the Scions Sound, Bitter Sea"
@@ -113,6 +122,7 @@ window.LOCATIONS = [
     name: "Thaliost",
     amp: 0.45,
     lag: 9.5,
+    map: { x: 89, y: 33 },
     region: {
       nl: "Thrane · Scions Sound",
       en: "Thrane · Scions Sound"
@@ -127,6 +137,7 @@ window.LOCATIONS = [
     name: "Crescent Bay (Yrlag)",
     amp: 1.30,
     lag: 2.6,
+    map: { x: 16, y: 72 },
     region: {
       nl: "Shadow Marches · westkust",
       en: "Shadow Marches · western coast"

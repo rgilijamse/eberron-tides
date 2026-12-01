@@ -1,7 +1,7 @@
 # Tides of Khorvaire
 
 A tide guide for the harbors of Eberron, made for a Zeitgeist campaign.
-Pick a place and a date in the Eberron calendar and get the day's tide curve, high and low
+Pick a place (from the list or on a small clickable map) and a date in the Eberron calendar and get the day's tide curve, high and low
 water, the phases of all twelve moons, and a month overview with spring and neap tides.
 The page is available in Dutch and English.
 
@@ -36,6 +36,8 @@ Everything is in `site/locations.js`. Per place:
 - `amp`: half the tidal range in meters from Zarantyr alone, at magic factor 1
   (the spring tide range is about 3.2 × `amp`, the neap tide range about 1 × `amp`)
 - `lag`: hours between a moon passing overhead and high water at that place
+- `map`: position on the schematic map (`x` 0–200, `y` 0–140, not to scale), with an optional
+  `label` side: `left`, `right` (default), `above` or `below`
 - `region` and `note`: location and a short note for the DM, each with a Dutch (`nl`) and
   an English (`en`) text
 

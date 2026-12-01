@@ -210,6 +210,49 @@
     }
   }
 
+  // ---------- kaart ----------
+  // Een schematische kaart van Khorvaire: alleen ligging, geen echte kustlijn.
+  const MAP_LAND = "M20,22 C40,10 80,15 98,11 C118,8 146,15 160,24 C168,40 164,62 169,82 " +
+    "C168,98 152,111 132,114 C112,120 92,121 72,119 C52,121 32,112 23,96 C14,82 17,62 12,46 C10,36 13,28 20,22 Z";
+  const MAP_ISLANDS = [[178, 40, 4, 7], [184, 58, 3, 5], [180, 74, 5, 3.5], [188, 88, 3, 4], [176, 100, 3.5, 2.5]];
+  function renderMap() {
+    const L = tr();
+    let s = `<rect class="sea" x="0" y="0" width="200" height="140" rx="4"/>`;
+    s += `<path class="land" d="${MAP_LAND}"/>`;
+    for (const [cx, cy, rx, ry] of MAP_ISLANDS) s += `<ellipse class="land" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+    // Lake Galifar en Scions Sound
+    s += `<ellipse class="lake" cx="62" cy="52" rx="8" ry="5"/>`;
+    s += `<path class="lake" d="M100,11 L100,24 M100,24 L97,30 L90,33 L97,35 L94,42 L100,38 L106,43 L104,35 L111,33 L104,30 Z"/>`;
+    s += `<path class="lake" d="M98.6,11 L98.6,26 L101.4,26 L101.4,11 Z"/>`;
+    s += `<text class="lake-label" x="62" y="61" text-anchor="middle">Lake Galifar</text>`;
+    s += `<text class="lake-label" x="113" y="42">Scions Sound</text>`;
+    s += `<text class="sea-label" x="128" y="7" text-anchor="middle">Bitter Sea</text>`;
+    s += `<text class="sea-label" x="100" y="137" text-anchor="middle">Thunder Sea</text>`;
+    s += `<text class="sea-label" transform="translate(194 70) rotate(90)" text-anchor="middle">Lhazaar Sea</text>`;
+    s += `<text class="sea-label" transform="translate(6 70) rotate(-90)" text-anchor="middle">Barren Sea</text>`;
+    for (const p of LOCS) {
+      if (!p.map) continue;
+      const on = p.id === state.loc;
+      const pos = p.map.label || "right";
+      const lx = p.map.x + (pos === "right" ? 4 : pos === "left" ? -4 : 0);
+      const ly = p.map.y + (pos === "below" ? 7.5 : pos === "above" ? -4.5 : 1.5);
+      const anchor = pos === "right" ? "start" : pos === "left" ? "end" : "middle";
+      s += `<g class="place${on ? " on" : ""}" data-id="${p.id}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${p.name}">
+        <title>${p.name} · ${pick(p.region)}</title>
+        <circle class="halo" cx="${p.map.x}" cy="${p.map.y}" r="6"/>
+        <circle class="dot" cx="${p.map.x}" cy="${p.map.y}" r="2.3"/>
+        <text x="${lx}" y="${ly}" text-anchor="${anchor}">${p.name}</text></g>`;
+    }
+    const svg = $("map");
+    svg.setAttribute("aria-label", L.mapTitle);
+    svg.innerHTML = s;
+    svg.querySelectorAll(".place").forEach((g) => {
+      const go = () => { state.loc = g.dataset.id; render(); };
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  }
+
   // ---------- vaste teksten ----------
   function applyLanguage() {
     const L = tr();
@@ -237,6 +280,7 @@
     const cache = new Map();
     const kind = T.tideKind(dayN, loc().lag, cache);
     renderDay(dayN, kind);
+    renderMap();
     renderMoons(dayN);
     renderMonth();
   }
