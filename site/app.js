@@ -71,8 +71,8 @@
     const inner = waxing ? (cosv > 0 ? 0 : 1) : (cosv > 0 ? 1 : 0);
     const lit = `M ${c} ${c - r} A ${r} ${r} 0 0 ${outer} ${c} ${c + r} A ${rx} ${r} 0 0 ${inner} ${c} ${c - r} Z`;
     return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
-      <circle cx="${c}" cy="${c}" r="${r}" fill="#283252" stroke="#3a4a77" stroke-width="1"/>
-      <path d="${lit}" fill="${color}"/></svg>`;
+      <circle class="moon-dark" cx="${c}" cy="${c}" r="${r}" fill="#283252" stroke="#3a4a77" stroke-width="1"/>
+      <path class="moon-lit" d="${lit}" fill="${color}"/></svg>`;
   }
 
   // ---------- invoer vullen ----------
@@ -114,24 +114,24 @@
     const area = `M ${x(0)},${y(-maxU)} L ${pts.join(" L ")} L ${x(24)},${y(-maxU)} Z`;
     let svg = "";
     for (let h = 0; h <= 24; h += 3) {
-      svg += `<line x1="${x(h)}" x2="${x(h)}" y1="${padT}" y2="${H - padB}" stroke="#26345a" stroke-width="1"/>`;
-      svg += `<text x="${x(h)}" y="${H - 8}" fill="#7d87a3" font-size="11" text-anchor="middle">${String(h).padStart(2, "0")}:00</text>`;
+      svg += `<line class="c-grid" x1="${x(h)}" x2="${x(h)}" y1="${padT}" y2="${H - padB}" stroke="#26345a" stroke-width="1"/>`;
+      svg += `<text class="c-axis" x="${x(h)}" y="${H - 8}" fill="#7d87a3" font-size="11" text-anchor="middle">${String(h).padStart(2, "0")}:00</text>`;
     }
     for (const u of [-1.5, -1, -0.5, 0, 0.5, 1, 1.5]) {
-      svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(u)}" y2="${y(u)}" stroke="${u === 0 ? "#3b4d7d" : "#1f2b4b"}" stroke-width="1" ${u === 0 ? 'stroke-dasharray="4 4"' : ""}/>`;
+      svg += `<line class="${u === 0 ? "c-zero" : "c-grid"}" x1="${padL}" x2="${W - padR}" y1="${y(u)}" y2="${y(u)}" stroke="${u === 0 ? "#3b4d7d" : "#1f2b4b"}" stroke-width="1" ${u === 0 ? 'stroke-dasharray="4 4"' : ""}/>`;
       if (u !== 0 && Math.abs(u) !== 0.5 && Math.abs(u) !== 1.5)
-        svg += `<text x="${padL - 6}" y="${y(u) + 4}" fill="#7d87a3" font-size="11" text-anchor="end">${fmtHeight(u).replace(" ", " ")}</text>`;
+        svg += `<text class="c-axis" x="${padL - 6}" y="${y(u) + 4}" fill="#7d87a3" font-size="11" text-anchor="end">${fmtHeight(u).replace(" ", " ")}</text>`;
     }
-    svg += `<text x="${padL - 6}" y="${y(0) + 4}" fill="#7d87a3" font-size="11" text-anchor="end">0</text>`;
-    svg += `<path d="${area}" fill="rgba(93,156,201,0.16)"/>`;
-    svg += `<polyline points="${pts.join(" ")}" fill="none" stroke="#5d9cc9" stroke-width="2.2"/>`;
+    svg += `<text class="c-axis" x="${padL - 6}" y="${y(0) + 4}" fill="#7d87a3" font-size="11" text-anchor="end">0</text>`;
+    svg += `<path class="c-area" d="${area}" fill="rgba(93,156,201,0.16)"/>`;
+    svg += `<polyline class="c-line" points="${pts.join(" ")}" fill="none" stroke="#5d9cc9" stroke-width="2.2"/>`;
 
     const ex = T.extremes(dayN, L.lag);
     for (const e of ex) {
       const hx = x((e.t - dayN) * 24), hy = y(e.v);
-      svg += `<circle cx="${hx}" cy="${hy}" r="4" fill="${e.kind === "HW" ? "#cfe6f7" : "#7d87a3"}"/>`;
+      svg += `<circle class="${e.kind === "HW" ? "c-hw" : "c-lw"}" cx="${hx}" cy="${hy}" r="4" fill="${e.kind === "HW" ? "#cfe6f7" : "#7d87a3"}"/>`;
       const ty = e.kind === "HW" ? hy - 9 : hy + 17;
-      svg += `<text x="${hx}" y="${ty}" fill="#e9e4d6" font-size="11.5" text-anchor="middle">${e.kind === "HW" ? tr().hw : tr().lw} ${fmtTime(e.t)}</text>`;
+      svg += `<text class="c-label" x="${hx}" y="${ty}" fill="#e9e4d6" font-size="11.5" text-anchor="middle">${e.kind === "HW" ? tr().hw : tr().lw} ${fmtTime(e.t)}</text>`;
     }
     $("curve").innerHTML = svg;
 
