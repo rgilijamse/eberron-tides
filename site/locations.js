@@ -10,6 +10,12 @@
 //
 // Alle waarden zijn verzonnen op basis van de geografie: een trechtervormige baai
 // versterkt het getij, een open kust geeft een gewoon getij, een meer bijna niets.
+//
+// Samenhang van lag: langs de zuidkust (Thunder Sea) loopt de getijgolf van west naar oost,
+// dus Sharn (1,8) -> Korranberg (2,2) -> Pylas Maradal (4,1) -> kop van Kraken Bay (4,5).
+// In een opslingerende baai valt hoogwater overal ongeveer tegelijk. In de Scions Sound
+// doet de golf zo'n vier uur over de geul van Stormhome (5,2) naar Thaliost (9,5).
+// De Bitter Sea, Lhazaar Sea en Barren Sea zijn aparte bekkens met hun eigen tijden.
 
 window.LOCATIONS = [
   {
@@ -46,7 +52,7 @@ window.LOCATIONS = [
     id: "korranberg",
     name: "Korranberg",
     amp: 0.55,
-    lag: 1.2,
+    lag: 2.2,
     map: { x: 84.8, y: 115.3, label: "below" },
     region: {
       nl: "Zilargo · Thunder Sea, aan de voet van de Seawall Mountains",
@@ -60,16 +66,16 @@ window.LOCATIONS = [
   {
     id: "pylas-maradal",
     name: "Pylas Maradal",
-    amp: 0.65,
-    lag: 0.6,
+    amp: 2.10,
+    lag: 4.1,
     map: { x: 125.9, y: 106.6 },
     region: {
-      nl: "Valenar · zuidkust",
-      en: "Valenar · southern coast"
+      nl: "Valenar · oostoever van Kraken Bay",
+      en: "Valenar · eastern shore of Kraken Bay"
     },
     note: {
-      nl: "Het vroegere Southport. Open kust; het getij komt hier vroeg, kort na de doorgang van Zarantyr.",
-      en: "Formerly Southport. An open coast; the tide comes early here, shortly after Zarantyr passes overhead."
+      nl: "Het vroegere Southport, halverwege Kraken Bay. Het opslingerende getij van de baai is hier al flink, zo'n zes tot zeven meter bij springtij, en hoogwater valt kort voor dat aan de kop van de baai.",
+      en: "Formerly Southport, halfway up Kraken Bay. The bay's resonating tide is already strong here, some six to seven meters at spring tide, and high water comes shortly before it does at the head of the bay."
     }
   },
   {
