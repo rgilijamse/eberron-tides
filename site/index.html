@@ -57,7 +57,12 @@
   .lang button.on { background: #2c3a63; color: var(--accent); border-color: #46598c; }
   .grow { flex: 1; }
 
-  .grid { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 16px; margin-top: 16px; }
+  .stack { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+  .grid { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: 16px; align-items: start; }
+  .grid > .card { height: 100%; }
+  .day .extremes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .day .extremes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media screen and (max-width: 860px) { .day { order: -1; } }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
   .card h2 { font-family: var(--serif); font-weight: 600; font-size: 20px; margin: 0 0 4px; }
@@ -109,7 +114,7 @@
   .moon.full .n { color: var(--accent); }
   .moon .w { color: var(--muted); font-size: 11px; }
 
-  .month { margin-top: 16px; }
+  .month { margin-top: 0; }
   .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   @media (max-width: 520px) { .wrap { padding: 16px 12px 40px; } .card { padding: 14px 12px; } .moons { grid-template-columns: repeat(2, 1fr); } header h1 { font-size: 28px; } }
   .month-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -139,7 +144,10 @@
     header p { color: #444; margin-bottom: 10px; }
     .card { background: #fff; border-color: #bbb; padding: 10px 12px; }
     .sub, .note, .ex .k, .ex .v, .moon .p, .moon .w, .dim { color: #444 !important; }
-    .grid { grid-template-columns: 1fr; gap: 10px; margin-top: 0; }
+    .stack { gap: 10px; margin-top: 0; }
+    .day { order: 1; }
+    .grid { order: 2; grid-template-columns: 1fr; gap: 10px; }
+    .month { order: 3; }
     .ex { background: #fff; border-color: #bbb; padding: 5px 8px; }
     .ex .t { font-size: 16px; }
     .ex.hw .k { color: #2f6d99 !important; }
@@ -151,8 +159,8 @@
     /* grafiek: donkere lijnen en lichte tekst omdraaien voor papier */
     .c-grid { stroke: #e2e5ea; }
     .c-zero { stroke: #9aa3b5; }
-    .c-axis { fill: #555; }
-    .c-label { fill: #111; }
+    .c-axis { fill: #555; font-size: 14px; }
+    .c-label { fill: #111; font-size: 15px; }
     .c-area { fill: rgba(93,156,201,0.15); }
     .c-line { stroke: #2f6d99; }
     .c-hw { fill: #2f6d99; }
@@ -204,29 +212,27 @@
     <button id="print" class="noprint" data-i18n="print">Afdrukken</button>
   </div>
 
-  <div class="grid">
-    <div class="side">
-    <section class="card">
-      <h2 id="dayTitle"></h2>
-      <div class="sub" id="locLine"></div>
-      <svg class="curve" id="curve" viewBox="0 0 720 230" role="img" data-i18n-aria="curveLabel" aria-label="Getijdencurve"></svg>
-      <div class="extremes" id="extremes"></div>
-      <p class="note" id="note"></p>
-    </section>
+  <main class="stack">
+  <div class="grid top">
     <section class="card noprint">
       <h2 data-i18n="mapTitle">Kaart</h2>
       <div class="sub" data-i18n="mapSub">Schematisch, niet op schaal. Klik op een plaats.</div>
       <svg class="map" id="map" viewBox="0 0 200 130" role="group" aria-label="Khorvaire"></svg>
     </section>
-    </div>
-    <div class="side">
     <section class="card">
       <h2 data-i18n="moonsTitle">De manen</h2>
       <div class="sub" data-i18n="moonsSub">Stand om middernacht. Het percentage is het aandeel van die maan in het maangetij.</div>
       <div class="moons" id="moons"></div>
     </section>
-    </div>
   </div>
+
+  <section class="card day">
+      <h2 id="dayTitle"></h2>
+      <div class="sub" id="locLine"></div>
+      <svg class="curve" id="curve" viewBox="0 0 1100 250" role="img" data-i18n-aria="curveLabel" aria-label="Getijdencurve"></svg>
+      <div class="extremes" id="extremes"></div>
+      <p class="note" id="note"></p>
+  </section>
 
   <section class="card month">
     <div class="month-head">
@@ -241,6 +247,7 @@
       <tbody id="monthBody"></tbody>
     </table></div>
   </section>
+  </main>
 
   <details>
     <summary data-i18n="aboutTitle">Over dit model</summary>

@@ -102,7 +102,8 @@
     $("note").textContent = pick(L.note);
 
     // curve
-    const W = 720, H = 230, padL = 52, padR = 22, padT = 14, padB = 26;
+    const curveW = $("curve").getBoundingClientRect().width || 1100;
+    const W = Math.round(Math.min(1100, Math.max(460, curveW))), H = W < 700 ? 230 : 250, padL = 56, padR = 24, padT = 14, padB = 26;
     const maxU = 1.8;
     const x = (h) => padL + (h / 24) * (W - padL - padR);
     const y = (u) => padT + (1 - (u + maxU) / (2 * maxU)) * (H - padT - padB);
@@ -133,6 +134,7 @@
       const ty = e.kind === "HW" ? hy - 9 : hy + 17;
       svg += `<text class="c-label" x="${hx}" y="${ty}" fill="#e9e4d6" font-size="11.5" text-anchor="middle">${e.kind === "HW" ? tr().hw : tr().lw} ${fmtTime(e.t)}</text>`;
     }
+    $("curve").setAttribute("viewBox", `0 0 ${W} ${H}`);
     $("curve").innerHTML = svg;
 
     const box = $("extremes"); box.innerHTML = "";
@@ -307,6 +309,14 @@
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
     if (e.key === "ArrowLeft") shiftDay(-1);
     if (e.key === "ArrowRight") shiftDay(1);
+  });
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const dayN = T.dayNumber(state.year, state.month, state.day);
+      renderDay(dayN, T.tideKind(dayN, loc().lag, new Map()));
+    }, 150);
   });
   window.addEventListener("hashchange", () => { Object.assign(state, loadState()); render(); });
   render();
