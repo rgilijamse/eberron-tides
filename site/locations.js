@@ -32,7 +32,7 @@ window.LOCATIONS = [
     name: "Sharn",
     amp: 1.10,
     lag: 1.8,
-    map: { x: 47.8, y: 107.4, label: "left" },
+    map: { x: 46.3, y: 108.1, label: "left" },
     region: {
       nl: "Breland · The Hilt, monding van de Dagger River",
       en: "Breland · The Hilt, mouth of the Dagger River"
@@ -62,7 +62,7 @@ window.LOCATIONS = [
     name: "Pylas Maradal",
     amp: 0.65,
     lag: 0.6,
-    map: { x: 129.6, y: 106.6 },
+    map: { x: 125.9, y: 106.6 },
     region: {
       nl: "Valenar · zuidkust",
       en: "Valenar · southern coast"
@@ -77,7 +77,7 @@ window.LOCATIONS = [
     name: "Kraken Bay",
     amp: 3.20,
     lag: 4.5,
-    map: { x: 117.4, y: 106.6, label: "above" },
+    map: { x: 117.1, y: 97.6, label: "below" },
     region: {
       nl: "Thunder Sea · voormalige vlootbasis van Cyre",
       en: "Thunder Sea · former base of Cyre's fleets"
@@ -92,7 +92,7 @@ window.LOCATIONS = [
     name: "Cliffscrape",
     amp: 2.40,
     lag: 4.0,
-    map: { x: 169.2, y: 60.5, label: "left" },
+    map: { x: 169.0, y: 60.2, label: "left" },
     region: {
       nl: "Lhazaar · oostkust, ten oosten van de Mror Holds",
       en: "Lhazaar · eastern coast, east of the Mror Holds"
@@ -122,7 +122,7 @@ window.LOCATIONS = [
     name: "Thaliost",
     amp: 0.45,
     lag: 9.5,
-    map: { x: 99.6, y: 45.7, label: "left" },
+    map: { x: 97.7, y: 45.9, label: "left" },
     region: {
       nl: "Thrane · Scions Sound",
       en: "Thrane · Scions Sound"
@@ -137,7 +137,7 @@ window.LOCATIONS = [
     name: "Crescent Bay (Yrlag)",
     amp: 1.30,
     lag: 2.6,
-    map: { x: 21.8, y: 52.4 },
+    map: { x: 21.8, y: 52.9, label: "right" },
     region: {
       nl: "Shadow Marches · westkust",
       en: "Shadow Marches · western coast"
