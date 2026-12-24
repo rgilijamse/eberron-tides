@@ -14,7 +14,8 @@
 //   driemaal per dag   x . (5/6) cos(b)^3 . cos 3H
 // x is de straal van Eberron gedeeld door de afstand van de maan. Bij de maan van de aarde is
 // x 0,017 en zijn de laatste twee te verwaarlozen. Bij Zarantyr is x 0,18, waardoor de twee
-// hoogwaters van een dag verschillen: het sterkst bij de evenaar, bijna niet rond 40 graden.
+// hoogwaters van een dag verschillen. Rond 40 graden is er bijna geen verschil. Dichter bij de
+// evenaar is het hoogwater aan de kant van Zarantyr hoger, verder naar de polen het andere.
 // De manen staan in dit model boven de evenaar, net als de Ring of Siberys.
 
 (function (root) {
@@ -41,6 +42,7 @@
   ];
 
   // Omtrek van Eberron: 16.500 mijl, gemeten op de wereldkaart in het Eberron Campaign Setting.
+  // De afstanden van de manen komen uit dezelfde tijd. Op latere kaarten is de schaal 2/3 daarvan.
   const PLANET_RADIUS = 16500 / (2 * Math.PI);
 
   const W0 = Math.pow(1250 / 14300, 3);
@@ -105,13 +107,13 @@
     const sea = seas[place.sea];
     if (!sea) throw new Error(`Onbekende zee "${place.sea}" bij ${place.id}`);
     const c = Math.max(0, Math.cos(place.lat * Math.PI / 180));
-    const base = sea.amp * (place.gain || 1);
+    const gain = place.gain || 1, odd = (sea.daily == null ? sea.amp : sea.daily) * gain;
     return {
       lag: sea.lag + (place.delay || 0),
       lon: place.lon || 0,
-      amp: base * (place.resonance || 1) * c * c,
-      daily: base * (2.5 * c * c * c - 2 * c),
-      third: base * (5 / 6) * c * c * c
+      amp: sea.amp * gain * (place.resonance || 1) * c * c,
+      daily: odd * (2.5 * c * c * c - 2 * c),
+      third: odd * (5 / 6) * c * c * c
     };
   }
 

@@ -50,18 +50,20 @@ Places are in `site/locations.js`. The model covers all of Eberron, so a place c
 A place without `map` appears in the list but not on the map.
 
 Seas are in `site/seas.js`. Each has an `amp`, half the tidal range in meters from Zarantyr alone
-on an open coast at the equator, and a `lag`, the hours between a moon passing overhead and high
-water. For a place, half the range is `amp × gain × resonance × cos²(lat)`. The spring tide range
+on an open coast at the equator, a `daily`, the same for the waves that make the two high waters
+of a day differ, and a `lag`, the hours between a moon passing overhead and high water. For a place, half the range is `amp × gain × resonance × cos²(lat)`. The spring tide range
 is about 3.2 times that.
 
 The sourcebooks don't describe the tides, so these values are estimates based on the shape of the
 coast. The tide is higher in a bay that narrows than on an open coast, and barely noticeable on a
-lake. In a bay of about a quarter of a tidal wavelength (around 250 km at a depth of 50 m), the
-tide resonates. This is the case in Kraken Bay, and on Earth in the Bay of Fundy. Narrow channels
+lake. A bay of about a quarter of a tidal wavelength resonates. Kraken Bay, 430 km long on the
+map, does so if it is about 160 m deep. On Earth, the Bay of Fundy is an example. Narrow channels
 between islands, as around Cliffscrape, also cause high tides and strong currents.
 
-The latitudes are estimates too: Sharn lies in the tropics, Stormhome on a cold sea, and the other
-places are placed between them.
+Latitudes and longitudes are read from the world map at https://eberronmap.johnarcadian.com/. That
+map has no grid. The readings assume that it shows the whole world in a Mercator projection, and
+that the equator runs through Stormreach, as *An Adventurer's Guide to Eberron* says. The formula
+is at the top of `site/locations.js`.
 
 After a change, run `node --test` (Node 20 or later), then commit and push.
 
@@ -88,8 +90,9 @@ this reckoning, Rhaan is full on 15 Therendor 1000 YK, the Night of the Mirror M
 
 Zarantyr orbits at about 5.4 times the radius of Eberron, taking the 16,500 mile circumference
 from the world map in the *Eberron Campaign Setting*. It therefore pulls noticeably harder on the
-near side of the planet than on the far side, and the two high waters of a day differ. The
-difference is largest at the equator and almost disappears around 40 degrees latitude.
+near side of the planet than on the far side, and the two high waters of a day differ. Around
+40 degrees latitude there is almost no difference. Closer to the equator, the high water on the side
+of Zarantyr is the higher one. Closer to the poles, it is the other one.
 
 The model assumes that the moons stay above the equator, like the Ring of Siberys. Times are local
 solar time.

@@ -54,6 +54,19 @@ test("de twee hoogwaters verschillen bij de evenaar en nauwelijks rond 40 graden
   assert.ok(diff(40) < 0.05);
 });
 
+test("noordelijk van 40 graden is het andere hoogwater het hoogst", () => {
+  // Uurhoek 0 van Zarantyr: het tijdstip waarop de maan boven de meridiaan staat, plus de vertraging.
+  const sideOfMoon = (id) => {
+    const S = T.site(LOCS.find((l) => l.id === id), SEAS), z = moon("Zarantyr");
+    const best = T.extremes(day, S).filter((e) => e.kind === "HW").sort((a, b) => b.v - a.v)[0];
+    const H = best.t - 0.5 - S.lag / 24 - T.sinceFull(z, best.t - S.lon / 360) - 0.5;
+    return Math.cos(2 * Math.PI * H) > 0;
+  };
+  assert.ok(sideOfMoon("sharn"));
+  assert.ok(!sideOfMoon("passage"));
+  assert.ok(!sideOfMoon("stormhome"));
+});
+
 test("het model werkt overal, ook op de polen en de datumgrens", () => {
   for (const lat of [-90, -45, 0, 45, 90]) for (const lon of [-180, 0, 180]) {
     const S = place({ lat, lon });

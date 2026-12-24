@@ -16,19 +16,23 @@
 // De halve getijslag voor Zarantyr is sea.amp x gain x resonance x cos(lat)^2. De slag bij
 // springtij is ongeveer 3,2 keer dat getal.
 //
-// De breedtegraden zijn geschat. Sharn ligt in de tropen en Stormhome in een koude zee; de andere
-// plaatsen zijn daar op de kaart tussen geplaatst. Vervang ze zodra er een wereldkaart is.
+// De ligging is afgelezen van de wereldkaart op eberronmap.johnarcadian.com. Die kaart heeft geen
+// gradennet. Aangenomen is dat de volle breedte 360 graden is, dat de projectie Mercator is, en dat
+// de evenaar door Stormreach loopt (An Adventurer's Guide to Eberron: "almost directly on
+// Eberron's equator"). In pixels op zoomniveau 7 van die kaart:
+//   lon = (x - 13653) / 23680 * 360
+//   lat = atan(sinh((17777 - y) / 23680 * 2 * pi))
 //
 // Samenhang van de tijden: langs de zuidkust (Thunder Sea) loopt de getijgolf van west naar oost,
 // dus Sharn -> Korranberg -> Pylas Maradal -> kop van Kraken Bay. In een opslingerende baai valt
-// hoogwater overal ongeveer tegelijk. In de Scions Sound doet de golf ruim vier uur over de geul
-// van Stormhome naar Thaliost.
+// hoogwater overal ongeveer tegelijk. In de Scions Sound doet de golf ruim vijf uur over de geul
+// van Stormhome naar Thaliost, op de kaart bijna 500 km.
 
 window.LOCATIONS = [
   {
     id: "passage",
     name: "Passage",
-    sea: "lake-galifar", lat: 40.5, lon: 0,
+    sea: "lake-galifar", lat: 51.5, lon: 0,
     map: { x: 71.8, y: 57.2 },
     region: {
       nl: "Aundair · Lake Galifar",
@@ -42,7 +46,7 @@ window.LOCATIONS = [
   {
     id: "sharn",
     name: "Sharn",
-    sea: "thunder-sea", lat: 24, lon: -10.7, gain: 2,
+    sea: "thunder-sea", lat: 29.9, lon: -14.9, gain: 2.15,
     map: { x: 46.3, y: 108.1, label: "left" },
     region: {
       nl: "Breland · The Hilt, monding van de Dagger River",
@@ -56,7 +60,7 @@ window.LOCATIONS = [
   {
     id: "korranberg",
     name: "Korranberg",
-    sea: "thunder-sea", lat: 21.7, lon: 5.5, delay: 0.4,
+    sea: "thunder-sea", lat: 26, lon: 7.6, delay: 0.4,
     map: { x: 84.8, y: 115.3, label: "below" },
     region: {
       nl: "Zilargo · Thunder Sea, aan de voet van de Seawall Mountains",
@@ -70,7 +74,7 @@ window.LOCATIONS = [
   {
     id: "pylas-maradal",
     name: "Pylas Maradal",
-    sea: "thunder-sea", lat: 24.5, lon: 22.7, gain: 1.3, resonance: 3, delay: 2.3,
+    sea: "thunder-sea", lat: 29.9, lon: 31.8, gain: 1.35, resonance: 3.05, delay: 2.3,
     map: { x: 125.9, y: 106.6 },
     region: {
       nl: "Valenar · oostoever van Kraken Bay",
@@ -84,7 +88,7 @@ window.LOCATIONS = [
   {
     id: "kraken-bay",
     name: "Kraken Bay",
-    sea: "thunder-sea", lat: 27.4, lon: 19, gain: 1.8, resonance: 3.5, delay: 2.7,
+    sea: "thunder-sea", lat: 34.6, lon: 23.7, gain: 1.9, resonance: 3.65, delay: 2.7,
     map: { x: 117.1, y: 97.6, label: "below" },
     region: {
       nl: "Thunder Sea · voormalige vlootbasis van Cyre",
@@ -98,7 +102,7 @@ window.LOCATIONS = [
   {
     id: "cliffscrape",
     name: "Cliffscrape",
-    sea: "lhazaar-sea", lat: 39.5, lon: 40.8, gain: 3.4,
+    sea: "lhazaar-sea", lat: 50.3, lon: 56.7, gain: 3.45,
     map: { x: 169.0, y: 60.2, label: "left" },
     region: {
       nl: "Lhazaar · oostkust, ten oosten van de Mror Holds",
@@ -112,7 +116,7 @@ window.LOCATIONS = [
   {
     id: "stormhome",
     name: "Stormhome",
-    sea: "bitter-sea", lat: 50, lon: 10.8, gain: 1.5,
+    sea: "bitter-sea", lat: 60.7, lon: 14.9, gain: 1.5,
     map: { x: 97.4, y: 27.8, label: "above" },
     region: {
       nl: "Aundair · monding van de Scions Sound, Bitter Sea",
@@ -126,21 +130,21 @@ window.LOCATIONS = [
   {
     id: "thaliost",
     name: "Thaliost",
-    sea: "bitter-sea", lat: 44, lon: 10.9, gain: 0.72, delay: 4.3,
+    sea: "bitter-sea", lat: 55.4, lon: 15.9, gain: 0.665, delay: 5.6,
     map: { x: 97.7, y: 45.9, label: "left" },
     region: {
       nl: "Thrane · Scions Sound",
       en: "Thrane · Scions Sound"
     },
     note: {
-      nl: "Het getij komt bij Stormhome de Scions Sound binnen en bereikt Thaliost ruim vier uur later. Het verschil tussen hoog- en laagwater is dan al flink afgenomen, en het water is brak. Schippers passeren de resten van de White Arch Bridge, de verwoeste brug naar Rekkenmark, het liefst bij hoogwater.",
-      en: "The tide enters the Scions Sound at Stormhome and reaches Thaliost more than four hours later. By then the difference between high and low water is much smaller, and the water is brackish. Skippers prefer to pass the remains of the White Arch Bridge, the ruined bridge to Rekkenmark, at high water."
+      nl: "Het getij komt bij Stormhome de Scions Sound binnen en bereikt Thaliost ruim vijf uur later. Het verschil tussen hoog- en laagwater is dan al flink afgenomen, en het water is brak. Schippers passeren de resten van de White Arch Bridge, de verwoeste brug naar Rekkenmark, het liefst bij hoogwater.",
+      en: "The tide enters the Scions Sound at Stormhome and reaches Thaliost more than five hours later. By then the difference between high and low water is much smaller, and the water is brackish. Skippers prefer to pass the remains of the White Arch Bridge, the ruined bridge to Rekkenmark, at high water."
     }
   },
   {
     id: "crescent-bay",
     name: "Crescent Bay (Yrlag)",
-    sea: "barren-sea", lat: 41.9, lon: -21, gain: 1.8,
+    sea: "barren-sea", lat: 53.1, lon: -28.8, gain: 1.8,
     map: { x: 21.8, y: 52.9, label: "right" },
     region: {
       nl: "Shadow Marches · westkust",
