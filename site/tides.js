@@ -7,15 +7,11 @@
 // met de canonieke diameters en afstanden (Baker & Perkins, 2004).
 // De zon telt mee als 0,46 x Zarantyr, zoals de zon op aarde t.o.v. de maan.
 //
-// Het model geldt voor heel Eberron. Een plaats heeft een breedtegraad, een lengtegraad en
-// een zee (zie seas.js). Per maan zijn er drie golven, met uurhoek H en breedtegraad b:
-//   tweemaal per dag   cos(b)^2 . cos 2H                  het gewone getij
-//   eenmaal per dag    x . (2,5 cos(b)^3 - 2 cos b) . cos H
-//   driemaal per dag   x . (5/6) cos(b)^3 . cos 3H
-// x is de straal van Eberron gedeeld door de afstand van de maan. Bij de maan van de aarde is
-// x 0,017 en zijn de laatste twee te verwaarlozen. Bij Zarantyr is x 0,18, waardoor de twee
-// hoogwaters van een dag verschillen. Rond 40 graden is er bijna geen verschil. Dichter bij de
-// evenaar is het hoogwater aan de kant van Zarantyr hoger, verder naar de polen het andere.
+// Per plaats staan in locations.js de sterkte en vertraging van drie golven, die een-, twee- en
+// driemaal per dag komen. Ze volgen uit een simulatie van alle oceanen van Eberron (zie de map
+// simulation/). De golf van tweemaal per dag is het gewone getij. De andere twee ontstaan doordat
+// Zarantyr zo dichtbij staat dat ze aan een kant van Eberron harder trekt dan aan de andere; bij
+// de verder weg gelegen manen zijn ze naar verhouding zwakker.
 // De manen staan in dit model boven de evenaar, net als de Ring of Siberys.
 
 (function (root) {
@@ -41,16 +37,12 @@
     ["Vult", "#a3a29c", 1800, 252000, 10]
   ];
 
-  // Omtrek van Eberron: 16.500 mijl, gemeten op de wereldkaart in het Eberron Campaign Setting.
-  // De afstanden van de manen komen uit dezelfde tijd. Op latere kaarten is de schaal 2/3 daarvan.
-  const PLANET_RADIUS = 16500 / (2 * Math.PI);
-
   const W0 = Math.pow(1250 / 14300, 3);
   const MOONS = MOON_DATA.map(([name, color, diam, dist, weeks]) => ({
     name, color, diam, dist,
     period: weeks * 7,
     weight: Math.pow(diam / dist, 3) / W0,
-    parallax: PLANET_RADIUS / dist
+    near: 14300 / dist                // afstand van Zarantyr gedeeld door die van deze maan
   }));
   const SUN_WEIGHT = 0.46;
   const EPOCH_YEAR = -2202;           // 1 Zarantyr -2202: alle manen vol
@@ -100,53 +92,58 @@
     return tFull >= dayN && tFull < dayN + 1;
   }
 
-  // Rekent een plaats uit locations.js en haar zee uit seas.js om naar de getallen voor level().
-  // amp is de halve getijslag in meters voor Zarantyr alleen; daily en third zijn de sterkte van
-  // de golven die een- en driemaal per dag komen, nog zonder de factor x van de maan.
-  function site(place, seas) {
-    const sea = seas[place.sea];
-    if (!sea) throw new Error(`Onbekende zee "${place.sea}" bij ${place.id}`);
-    const c = Math.max(0, Math.cos(place.lat * Math.PI / 180));
-    const gain = place.gain || 1, odd = (sea.daily == null ? sea.amp : sea.daily) * gain;
-    return {
-      lag: sea.lag + (place.delay || 0),
-      lon: place.lon || 0,
-      amp: sea.amp * gain * (place.resonance || 1) * c * c,
-      daily: odd * (2.5 * c * c * c - 2 * c),
-      third: odd * (5 / 6) * c * c * c
-    };
+  // Rekent een plaats uit locations.js om naar de getallen voor level().
+  // unit is de schaal voor de grafiek: springtij komt tot ongeveer 1,7 x unit.
+  function site(place) {
+    const wave = (w) => ({ amp: w[0], lag: TAU * w[1] / 24 });
+    const S = { lon: place.lon || 0, once: wave(place.tide.once), twice: wave(place.tide.twice), thrice: wave(place.tide.thrice) };
+    S.unit = Math.max(maxLevel(S) / 1.7, 1e-4);
+    return S;
   }
 
   // Waterstand in meters (bij magiefactor 1) op plaatselijke zonnetijd t (dagen).
   function level(t, S) {
-    const h = TAU * (t - 0.5 - S.lag / 24);    // uurhoek zon, 0 om 12:00, met de vertraging
+    const h = TAU * (t - 0.5);                 // uurhoek zon, 0 om 12:00
     const world = t - S.lon / 360;             // tijd op de nulmeridiaan, voor de maanstand
-    let s = S.amp * SUN_WEIGHT * Math.cos(2 * h);
+    let s = SUN_WEIGHT * S.twice.amp * Math.cos(2 * (h - S.twice.lag));
     for (const m of MOONS) {
       const H = h - TAU * (sinceFull(m, world) + 0.5); // elongatie, pi = vol
-      s += m.weight * (S.amp * Math.cos(2 * H) +
-        m.parallax * (S.daily * Math.cos(H) + S.third * Math.cos(3 * H)));
+      s += m.weight * (S.twice.amp * Math.cos(2 * (H - S.twice.lag)) + m.near *
+        (S.once.amp * Math.cos(H - S.once.lag) + S.thrice.amp * Math.cos(3 * (H - S.thrice.lag))));
     }
     return s;
   }
   // Hoogst mogelijke stand voor een plaats, als alle manen en de zon samenwerken.
   function maxLevel(S) {
-    return MOONS.reduce((s, m) => s + m.weight * (S.amp + m.parallax * (Math.abs(S.daily) + Math.abs(S.third))),
-      S.amp * SUN_WEIGHT);
+    return MOONS.reduce((s, m) => s + m.weight * (S.twice.amp + m.near * (S.once.amp + S.thrice.amp)),
+      SUN_WEIGHT * S.twice.amp);
   }
 
   // Hoog- en laagwaters op dag dayN: [{t, kind:'HW'|'LW', v}]
+  // Rimpels tellen niet mee: een hoog- en laagwater vlak na elkaar die minder dan RIPPLE x unit
+  // schelen, vallen allebei weg. Er wordt ook een stuk voor en na de dag bekeken, zodat dat aan
+  // het begin en eind van de dag goed gaat.
+  const RIPPLE = 0.2;
   function extremes(dayN, S, stepMin) {
-    const step = (stepMin || 2) / 1440;
-    const out = [];
-    let a = level(dayN - step, S), b = level(dayN, S);
-    for (let t = dayN; t < dayN + 1 - 1e-9; t += step) {
-      const c = level(t + step, S);
-      if (b > a && b >= c) out.push(refine(t, step, S, "HW"));
-      else if (b < a && b <= c) out.push(refine(t, step, S, "LW"));
+    const step = (stepMin || 2) / 1440, n = Math.round(1 / step);
+    let all = [];
+    let a = level(dayN - 0.75 - step, S), b = level(dayN - 0.75, S);
+    for (let k = Math.round(-0.75 * n); k < 1.75 * n; k++) {
+      const t = dayN + k * step, c = level(t + step, S);
+      if (b > a && b >= c) all.push(refine(t, step, S, "HW"));
+      else if (b < a && b <= c) all.push(refine(t, step, S, "LW"));
       a = b; b = c;
     }
-    return out;
+    for (;;) {
+      let best = -1, diff = RIPPLE * S.unit;
+      for (let k = 0; k + 1 < all.length; k++) {
+        const d = Math.abs(all[k].v - all[k + 1].v);
+        if (d < diff) { diff = d; best = k; }
+      }
+      if (best < 0) break;
+      all.splice(best, 2);
+    }
+    return all.filter((e) => e.t >= dayN && e.t < dayN + 1);
   }
   function refine(t, step, S, kind) {
     // parabool door drie punten voor een nauwkeuriger tijd
@@ -156,11 +153,14 @@
     const tt = t + off * step;
     return { t: tt, kind, v: level(tt, S) };
   }
+  // Verschil tussen de hoogste en laagste stand in de 25 uur vanaf het begin van dag dayN.
   function dailyRange(dayN, S) {
-    const ex = extremes(dayN, S, 6);
     let hi = -Infinity, lo = Infinity;
-    for (const e of ex) { if (e.kind === "HW") hi = Math.max(hi, e.v); else lo = Math.min(lo, e.v); }
-    if (hi === -Infinity || lo === Infinity) return 0;
+    for (let k = 0; k <= 250; k++) {
+      const v = level(dayN + k / 240, S);
+      if (v > hi) hi = v;
+      if (v < lo) lo = v;
+    }
     return hi - lo;
   }
   // Springtij / doodtij ("spring" / "neap"): lokaal maximum of minimum van de dagslag over +-3 dagen,

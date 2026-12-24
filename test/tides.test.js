@@ -4,11 +4,11 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 
 globalThis.window = globalThis;
-for (const f of ["tides", "seas", "i18n", "locations"]) require(path.join(__dirname, "..", "site", f + ".js"));
-const T = globalThis.Tides, SEAS = globalThis.SEAS, LOCS = globalThis.LOCATIONS;
+for (const f of ["tides", "i18n", "locations"]) require(path.join(__dirname, "..", "site", f + ".js"));
+const T = globalThis.Tides, LOCS = globalThis.LOCATIONS;
 const moon = (name) => T.MOONS.find((m) => m.name === name);
-const place = (o) => T.site(Object.assign({ id: "test", sea: "thunder-sea", lat: 0, lon: 0 }, o), SEAS);
-const highs = (S, n) => T.extremes(n, S).filter((e) => e.kind === "HW").map((e) => e.v);
+const site = (id) => T.site(LOCS.find((l) => l.id === id));
+const highs = (S, n) => T.extremes(n, S).filter((e) => e.kind === "HW");
 const day = T.dayNumber(1000, 2, 23);
 
 test("datums gaan heen en terug, ook voor het jaar 0", () => {
@@ -22,58 +22,53 @@ test("Rhaan is vol op 15 Therendor 1000 en 993 (Night of the Mirror Moon)", () =
   assert.ok(y993.some((d) => d >= 11 && d <= 17), "vol op " + y993);
 });
 
-test("elke plaats heeft een bestaande zee, teksten en een geldige ligging", () => {
+test("elke plaats heeft getijgegevens, teksten en een geldige ligging", () => {
   assert.equal(new Set(LOCS.map((l) => l.id)).size, LOCS.length);
   for (const l of LOCS) {
-    const S = T.site(l, SEAS);
-    assert.ok(S.amp > 0 && Math.abs(l.lat) <= 90 && Math.abs(l.lon) <= 180, l.id);
+    assert.ok(Math.abs(l.lat) <= 90 && Math.abs(l.lon) <= 180, l.id);
+    for (const [w, period] of [["once", 24], ["twice", 12], ["thrice", 8]]) {
+      const [amp, lag] = l.tide[w];
+      assert.ok(amp >= 0 && lag >= 0 && lag <= period, `${l.id} ${w}`);
+    }
     for (const lang of ["nl", "en"]) assert.ok(l.region[lang] && l.note[lang], l.id);
   }
-  assert.throws(() => T.site({ id: "x", sea: "bestaat-niet", lat: 0 }, SEAS));
 });
 
-test("springtij blijft per plaats in de afgesproken orde van grootte", () => {
-  const expected = { passage: 0.13, sharn: 3.7, korranberg: 1.9, "pylas-maradal": 6.9, "kraken-bay": 10.5,
-    cliffscrape: 7.9, stormhome: 2.6, thaliost: 1.5, "crescent-bay": 4.3 };
+test("springtij komt per plaats overeen met de simulatie", () => {
+  const expected = { passage: 0.06, sharn: 0.36, korranberg: 0.43, "pylas-maradal": 2.2, "kraken-bay": 11.0,
+    cliffscrape: 1.15, stormhome: 0.75, thaliost: 1.27, "crescent-bay": 2.85 };
   for (const [id, want] of Object.entries(expected)) {
-    const S = T.site(LOCS.find((l) => l.id === id), SEAS);
-    const got = T.dailyRange(T.strongestDay(1000, S), S);
-    assert.ok(Math.abs(got / want - 1) < 0.05, `${id}: ${got.toFixed(2)} m`);
+    const got = T.dailyRange(T.strongestDay(1000, site(id)), site(id));
+    assert.ok(Math.abs(got / want - 1) < 0.08, `${id}: ${got.toFixed(2)} m`);
   }
 });
 
-test("het getij neemt af van de evenaar naar de polen, gelijk op beide halfronden", () => {
-  const r = [0, 20, 40, 60, 80].map((lat) => T.dailyRange(day, place({ lat })));
-  for (let i = 1; i < r.length; i++) assert.ok(r[i] < r[i - 1]);
-  assert.ok(Math.abs(T.dailyRange(day, place({ lat: -30 })) - T.dailyRange(day, place({ lat: 30 }))) < 1e-9);
+test("de teksten bij de plaatsen kloppen met de berekening", () => {
+  const first = (id) => highs(site(id), day)[0].t;
+  const wait = (a, b) => ((first(b) - first(a)) * 24 + 24.84) % 12.42;
+  assert.ok(wait("pylas-maradal", "kraken-bay") > 2 && wait("pylas-maradal", "kraken-bay") < 3);
+  assert.ok(Math.abs(wait("stormhome", "thaliost") - 4) < 0.6);
+  assert.ok(T.dailyRange(day, site("thaliost")) > T.dailyRange(day, site("stormhome")));
+  const sharn = highs(site("sharn"), day);
+  const gap = (sharn[1].t - sharn[0].t) * 24;
+  assert.equal(sharn.length, 2);
+  assert.ok(Math.abs(gap - 8) < 1, `Sharn: ${gap.toFixed(1)} uur tussen de hoogwaters`);
 });
 
-test("de twee hoogwaters verschillen bij de evenaar en nauwelijks rond 40 graden", () => {
-  const diff = (lat) => { const v = highs(place({ lat }), day); return Math.abs(v[0] - v[1]) / Math.max(...v); };
-  assert.ok(diff(0) > 0.2);
-  assert.ok(diff(40) < 0.05);
+test("hoog- en laagwater wisselen elkaar af, ook over de daggrens", () => {
+  for (const l of LOCS) {
+    const S = T.site(l), all = [];
+    for (let n = 0; n < 120; n++) all.push(...T.extremes(day + n, S));
+    let wrong = 0;
+    for (let k = 1; k < all.length; k++) if (all[k].kind === all[k - 1].kind) wrong++;
+    assert.ok(wrong <= 2, `${l.id}: ${wrong}`);
+  }
 });
 
-test("noordelijk van 40 graden is het andere hoogwater het hoogst", () => {
-  // Uurhoek 0 van Zarantyr: het tijdstip waarop de maan boven de meridiaan staat, plus de vertraging.
-  const sideOfMoon = (id) => {
-    const S = T.site(LOCS.find((l) => l.id === id), SEAS), z = moon("Zarantyr");
-    const best = T.extremes(day, S).filter((e) => e.kind === "HW").sort((a, b) => b.v - a.v)[0];
-    const H = best.t - 0.5 - S.lag / 24 - T.sinceFull(z, best.t - S.lon / 360) - 0.5;
-    return Math.cos(2 * Math.PI * H) > 0;
-  };
-  assert.ok(sideOfMoon("sharn"));
-  assert.ok(!sideOfMoon("passage"));
-  assert.ok(!sideOfMoon("stormhome"));
-});
-
-test("het model werkt overal, ook op de polen en de datumgrens", () => {
-  for (const lat of [-90, -45, 0, 45, 90]) for (const lon of [-180, 0, 180]) {
-    const S = place({ lat, lon });
-    for (let h = 0; h < 24; h++) {
-      const v = T.level(day + h / 24, S);
-      assert.ok(Number.isFinite(v) && Math.abs(v) <= T.maxLevel(S) + 1e-9);
-    }
+test("de hoogte blijft altijd binnen het maximum", () => {
+  for (const l of LOCS) {
+    const S = T.site(l);
+    for (let h = 0; h < 24 * 60; h++) assert.ok(Math.abs(T.level(day + h / 24, S)) <= T.maxLevel(S) + 1e-9);
   }
 });
 
@@ -88,7 +83,7 @@ test("bij een grote samenstand zijn Zarantyr en Olarune vol of nieuw", () => {
 
 test("het hoogste springtij van het jaar is ook als springtij gemarkeerd", () => {
   for (const l of LOCS) for (let y = 990; y <= 1010; y++) {
-    const S = T.site(l, SEAS), n = T.strongestDay(y, S);
+    const S = T.site(l), n = T.strongestDay(y, S);
     assert.equal(T.dateFromDay(n).year, y);
     assert.equal(T.tideKind(n, S), "spring", `${l.id} ${y}`);
   }

@@ -28,6 +28,7 @@ window.I18N = {
     low: "LAAGWATER",
     hw: "HW",
     lw: "LW",
+    tideHead: "▲ hoogwater, ▼ laagwater",
     fullToday: "vol vandaag",
     cycle: (d) => `Cyclus ${d} dagen`,
     spring: "springtij",
@@ -46,9 +47,9 @@ window.I18N = {
       "Zarantyr, de Storm Moon, staat het dichtst bij Eberron en veroorzaakt ruim 80% van het maangetij. Olarune volgt met ongeveer 9%. Therendor, Dravago en Eyre zijn samen goed voor zo'n 7%, en de overige zeven manen voor minder dan 1%. Deze verhoudingen volgen uit de canonieke diameters en afstanden, met de aanname dat alle manen dezelfde dichtheid hebben.",
       "Met de dichtheid van onze eigen maan zou Zarantyr ongeveer 900 keer zo hard trekken, met getijden van honderden meters. Keith Baker heeft geopperd dat de manen misschien geen massa hebben. In deze tabellen trekt Zarantyr bij magiefactor 1 ongeveer even hard als de maan van de aarde. De DM kan de factor verhogen als het verhaal om een sterker getij vraagt. De zon telt mee zoals op aarde.",
       "De maanstanden volgen de Eberron Cosmology / Calendar Tool van Wizards of the Coast. Elke maan heeft een cyclus van een vast aantal weken, en op 1 Zarantyr −2202 waren alle manen tegelijk vol. Volgens deze telling is Rhaan vol op 15 Therendor 1000. In Passage is dat de Night of the Mirror Moon.",
-      "De bronboeken geven geen getijden. De hoogte van het water en het tijdstip van hoogwater zijn geschat per zee, en daarna aangepast aan de kust. Het getij is het sterkst bij de evenaar en neemt af naar de polen. In een baai die smaller wordt, loopt het water hoger op dan aan een open kust. Op een meer is het getij nauwelijks merkbaar.",
-      "Zarantyr staat zo dichtbij dat ze aan de ene kant van Eberron harder trekt dan aan de andere. Daardoor is het ene hoogwater van de dag hoger dan het andere. In Sharn is het hoogwater met Zarantyr boven de stad het hoogst. In Passage en Stormhome, veel noordelijker, is dat juist het hoogwater ongeveer twaalf uur later. Rond 40 graden breedte is er vrijwel geen verschil.",
-      "Kraken Bay is een bijzonder geval. De baai is op de kaart ongeveer 430 km lang. Bij een diepte van zo'n 160 meter versterkt elke vloed dan de volgende, en daardoor stijgt het water in de kop van de baai bij springtij ruim tien meter. Op aarde gebeurt hetzelfde in de Bay of Fundy.",
+      "De bronboeken geven geen getijden. De hoogtes en tijden komen uit een simulatie van alle oceanen van Eberron, met de kustlijnen van de wereldkaart. De diepte van de zeeën is geschat: ongeveer 4500 meter in de oceaan en 100 tot 200 meter langs de kust. Bij een andere diepte verschuiven de tijden met uren. De verhoudingen tussen de plaatsen veranderen veel minder.",
+      "In elke oceaan draait de getijgolf om een aantal punten waar het water nauwelijks stijgt of daalt. Sharn en Korranberg liggen bij zo'n punt en hebben daarom weinig getij. Kraken Bay ligt er ver vandaan. De vorm van de baai versterkt het getij verder, en in de kop stijgt het water bij springtij ruim tien meter. Op aarde gebeurt hetzelfde in de Bay of Fundy.",
+      "Zarantyr staat zo dichtbij dat ze aan de ene kant van Eberron harder trekt dan aan de andere. Daardoor verschillen de hoogwaters van een dag. Bij Cliffscrape is dat goed te zien. In Sharn, waar het gewone getij bijna wegvalt, blijft vooral dit verschil over. De hoogwaters komen er daardoor op onregelmatige tijden.",
       "Alle tijden zijn plaatselijke zonnetijd. De berekening gaat ervan uit dat de manen boven de evenaar staan, net als de Ring of Siberys. Met wind, storm en de weermagie van House Lyrandar is geen rekening gehouden."
     ],
     footer: "Fanwerk voor een Eberron-campagne. Eberron is van Wizards of the Coast."
@@ -80,6 +81,7 @@ window.I18N = {
     low: "LOW WATER",
     hw: "HW",
     lw: "LW",
+    tideHead: "▲ high water, ▼ low water",
     fullToday: "full today",
     cycle: (d) => `Cycle of ${d} days`,
     spring: "spring tide",
@@ -98,9 +100,9 @@ window.I18N = {
       "Zarantyr, the Storm Moon, is the closest moon to Eberron and causes over 80% of the lunar tide. Olarune follows with about 9%. Therendor, Dravago, and Eyre together account for some 7%, and the remaining seven moons for less than 1%. These proportions follow from the canon diameters and distances, assuming that all moons have the same density.",
       "With the density of Earth's moon, Zarantyr would pull about 900 times as hard, causing tides of hundreds of meters. Keith Baker has suggested that the moons may have no mass at all. In these tables, Zarantyr at magic factor 1 pulls about as hard as Earth's moon. The DM can raise the factor if the story calls for a stronger tide. The sun counts as it does on Earth.",
       "The moon phases follow the Eberron Cosmology / Calendar Tool by Wizards of the Coast. Each moon has a cycle of a fixed number of weeks, and all moons were full on 1 Zarantyr −2202. By this reckoning, Rhaan is full on 15 Therendor 1000. In Passage, that is the Night of the Mirror Moon.",
-      "The sourcebooks don't describe the tides. The height of the water and the time of high water are estimated for each sea, and then adjusted for the coast. The tide is strongest at the equator and weakens toward the poles. In a bay that narrows, the water rises higher than on an open coast. On a lake, the tide is barely noticeable.",
-      "Zarantyr is so close that it pulls harder on one side of Eberron than on the other. As a result, one high water of the day is higher than the other. In Sharn, the high water with Zarantyr above the city is the highest. In Passage and Stormhome, much farther north, it is the high water about twelve hours later. Around 40 degrees latitude there is almost no difference.",
-      "Kraken Bay is a special case. On the map, the bay is about 430 km long. At a depth of some 160 meters, each tide then reinforces the next, and at spring tide the water at the head of the bay rises more than ten meters. On Earth, the same happens in the Bay of Fundy.",
+      "The sourcebooks don't describe the tides. The heights and times come from a simulation of all the oceans of Eberron, using the coastlines of the world map. The depth of the seas is an estimate: about 4,500 meters in the ocean and 100 to 200 meters along the coast. A different depth shifts the times by hours. The proportions between the places change much less.",
+      "In every ocean, the tide turns around a number of points where the water hardly rises or falls. Sharn and Korranberg lie near such a point and therefore have little tide. Kraken Bay lies far from one. The shape of the bay strengthens the tide further, and at spring tide the water at its head rises more than ten meters. On Earth, the same happens in the Bay of Fundy.",
+      "Zarantyr is so close that it pulls harder on one side of Eberron than on the other. As a result, the high waters of a day differ. This is easy to see at Cliffscrape. In Sharn, where the ordinary tide almost disappears, mainly this difference remains. As a result, high water comes at irregular times there.",
       "All times are local solar time. The calculation assumes that the moons stay above the equator, like the Ring of Siberys. Wind, storms, and the weather magic of House Lyrandar are not taken into account."
     ],
     footer: "Fan work for an Eberron campaign. Eberron belongs to Wizards of the Coast."

@@ -135,6 +135,8 @@
   footer { margin-top: 28px; color: #5e6886; font-size: 12px; }
 
   @page { size: A4; margin: 12mm; }
+  table.wide td { padding-left: 4px; padding-right: 4px; font-size: 12.5px; }
+  .arrow { font-size: 9px; vertical-align: 1px; opacity: 0.75; }
   .events { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
   .events div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 2px 0; }
   .events button { background: none; border: 0; padding: 2px 0; color: var(--accent); font: inherit; cursor: pointer; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
@@ -175,7 +177,7 @@
     .scroll { overflow: visible; }
     table { font-size: 11px; margin-top: 6px; }
     th { color: #444 !important; padding: 4px 5px; border-color: #999; }
-    td { color: #000; padding: 3.5px 5px; border-color: #ddd; }
+    td, table.wide td { font-size: 11px; color: #000; padding: 3.5px 5px; border-color: #ddd; }
     td.hw { color: #000; }
     td.lw { color: #444; }
     tr.sel td { background: #f3ecd9; }
@@ -245,7 +247,7 @@
     </div>
     <div class="scroll"><table>
       <thead><tr>
-        <th data-i18n="day">Dag</th><th></th><th data-i18n="hw">HW</th><th></th><th data-i18n="lw">LW</th><th></th><th data-i18n="hw">HW</th><th></th><th data-i18n="lw">LW</th><th></th>
+        <th data-i18n="day">Dag</th><th></th><th id="tideHead" colspan="8" data-i18n="tideHead">▲ hoogwater, ▼ laagwater</th>
         <th data-i18n="range">Slag</th><th>Zarantyr</th><th></th>
       </tr></thead>
       <tbody id="monthBody"></tbody>
@@ -263,7 +265,6 @@
 
 <script src="i18n.js"></script>
 <script src="tides.js"></script>
-<script src="seas.js"></script>
 <script src="locations.js"></script>
 <script src="map.js"></script>
 <script src="app.js"></script>

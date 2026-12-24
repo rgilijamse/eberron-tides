@@ -41,11 +41,15 @@
   // ---------- opmaak ----------
   const loc = () => LOCS.find((l) => l.id === state.loc) || LOCS[0];
   const sites = {};
-  const site = () => sites[loc().id] || (sites[loc().id] = T.site(loc(), window.SEAS));
-  function useCm() { return site().amp * state.factor < 0.3; }
+  const site = () => sites[loc().id] || (sites[loc().id] = T.site(loc()));
+  function useCm() { return site().unit * state.factor < 0.2; }
   function fmtHeight(meters) {
     const m = meters * state.factor;
-    if (useCm()) return (m * 100).toLocaleString(tr().locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " cm";
+    if (useCm()) {
+      const digits = site().unit * state.factor < 0.05 ? 1 : 0;   // tienden alleen op een meer
+      const cm = +(m * 100).toFixed(digits) + 0;                  // + 0 maakt van -0 gewoon 0
+      return cm.toLocaleString(tr().locale, { maximumFractionDigits: digits, minimumFractionDigits: digits }) + " cm";
+    }
     return m.toLocaleString(tr().locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + " m";
   }
   function fmtTime(t) {
@@ -97,7 +101,7 @@
   // ---------- dag ----------
   function renderDay(dayN, kind) {
     const L = loc(), S = site();
-    const unit = S.amp || 0.001;              // schaal van de grafiek: de halve slag voor Zarantyr
+    const unit = S.unit;
     $("dayTitle").innerHTML = dateLabel(state.year, state.month, state.day) +
       (kind ? `<span class="badge ${kind}">${tr()[kind]}</span>` : "") +
       (isMirrorMoon(dayN) ? `<span class="badge magic">${tr().mirrorMoon}</span>` : "");
@@ -107,7 +111,7 @@
     // curve
     const curveW = $("curve").getBoundingClientRect().width || 1100;
     const W = Math.round(Math.min(1100, Math.max(460, curveW))), H = W < 700 ? 230 : 250, padL = 56, padR = 24, padT = 14, padB = 26;
-    const maxU = Math.max(1.8, 1.08 * T.maxLevel(S) / unit);
+    const maxU = 1.85;
     const x = (h) => padL + (h / 24) * (W - padL - padR);
     const y = (u) => padT + (1 - (u + maxU) / (2 * maxU)) * (H - padT - padB);
     let pts = [];
@@ -205,19 +209,18 @@
       maxRange = Math.max(maxRange, rng);
       rows.push({ d, n, ex, rng });
     }
+    // Alle standen van de dag op volgorde; een dag kan er meer dan vier hebben.
+    const slots = Math.max(...rows.map((r) => r.ex.length));
+    $("tideHead").colSpan = slots * 2;
+    body.parentElement.classList.toggle("wide", slots > 4);
     for (const r of rows) {
       const kind = T.tideKind(r.n, S, cache);
       const cells = [];
-      // vul vier kolommen in volgorde HW, LW, HW, LW; sla een plek over als de dag met LW begint
-      const slots = [null, null, null, null];
-      let i = 0;
-      if (r.ex.length && r.ex[0].kind === "LW") i = 1;
-      for (const e of r.ex) { if (i < 4) slots[i] = e; i++; }
-      for (let s = 0; s < 4; s++) {
-        const e = slots[s];
-        const cls = s % 2 === 0 ? "hw" : "lw";
-        if (e) cells.push(`<td class="${cls}">${fmtTime(e.t)}</td><td class="${cls} dim">${fmtHeight(e.v)}</td>`);
-        else cells.push(`<td class="dim">–</td><td></td>`);
+      for (let s = 0; s < slots; s++) {
+        const e = r.ex[s];
+        if (!e) { cells.push("<td></td><td></td>"); continue; }
+        const hw = e.kind === "HW", name = hw ? tr().high : tr().low;
+        cells.push(`<td class="${hw ? "hw" : "lw"}"><span class="arrow" role="img" aria-label="${name}" title="${name}">${hw ? "▲" : "▼"}</span> ${fmtTime(e.t)}</td><td class="${hw ? "hw" : "lw"} dim">${fmtHeight(e.v)}</td>`);
       }
       const z = T.MOONS[0];
       const zFull = T.fullOnDay(z, r.n);

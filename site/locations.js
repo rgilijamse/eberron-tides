@@ -1,38 +1,31 @@
 // Kustplaatsen. Voeg hier een plaats toe om hem in de pagina te krijgen.
 //
-// sea       : de zee uit seas.js waar de plaats aan ligt.
 // lat, lon  : breedtegraad (noord positief) en lengtegraad (oost positief). Passage ligt op
 //             lengtegraad 0. De maanstanden gelden voor die meridiaan.
-// gain      : opstuwing door de kust, standaard 1. Hoger in een baai die smaller wordt.
-// resonance : opslingering, standaard 1. Alleen voor baaien van ongeveer een kwart golflengte;
-//             versterkt het gewone getij van tweemaal per dag en niet het verschil tussen de twee.
-// delay     : extra uren vertraging ten opzichte van de zee, standaard 0.
+// tide      : het getij van Zarantyr alleen, bij magiefactor 1, uit de simulatie in simulation/.
+//             Er zijn drie golven, die twee-, een- en driemaal per dag komen. Per golf:
+//             [halve slag in meters, vertraging van hoogwater na de doorgang van de maan, in uren van
+//             15 graden uurhoek].
+//             Voor een nieuwe plaats: python3 simulation/lookup.py <lat> <lon>
 // map       : positie op de schematische kaart (x 0-200, y 0-130), niet op schaal;
 //             label (optioneel): "left", "right" (standaard), "above" of "below".
 //             Een plaats zonder map staat wel in de lijst en niet op de kaart.
 // region    : ligging, per taal (nl, en).
 // note      : korte toelichting voor de DM, per taal (nl, en).
 //
-// De halve getijslag voor Zarantyr is sea.amp x gain x resonance x cos(lat)^2. De slag bij
-// springtij is ongeveer 3,2 keer dat getal.
-//
 // De ligging is afgelezen van de wereldkaart op eberronmap.johnarcadian.com. Die kaart heeft geen
 // gradennet. Aangenomen is dat de volle breedte 360 graden is, dat de projectie Mercator is, en dat
 // de evenaar door Stormreach loopt (An Adventurer's Guide to Eberron: "almost directly on
 // Eberron's equator"). In pixels op zoomniveau 7 van die kaart:
-//   lon = (x - 13653) / 23680 * 360
-//   lat = atan(sinh((17777 - y) / 23680 * 2 * pi))
-//
-// Samenhang van de tijden: langs de zuidkust (Thunder Sea) loopt de getijgolf van west naar oost,
-// dus Sharn -> Korranberg -> Pylas Maradal -> kop van Kraken Bay. In een opslingerende baai valt
-// hoogwater overal ongeveer tegelijk. In de Scions Sound doet de golf ruim vijf uur over de geul
-// van Stormhome naar Thaliost, op de kaart bijna 500 km.
+//   lon = (x - 13653) / 24250 * 360
+//   lat = atan(sinh((17777 - y) / 24250 * 2 * pi))
 
 window.LOCATIONS = [
   {
     id: "passage",
     name: "Passage",
-    sea: "lake-galifar", lat: 51.5, lon: 0,
+    lat: 50.6, lon: 0.0,
+    tide: { twice: [0.016, 9.04], once: [0.002, 6.95], thrice: [0.005, 6.26] },
     map: { x: 71.8, y: 57.2 },
     region: {
       nl: "Aundair · Lake Galifar",
@@ -46,105 +39,113 @@ window.LOCATIONS = [
   {
     id: "sharn",
     name: "Sharn",
-    sea: "thunder-sea", lat: 29.9, lon: -14.9, gain: 2.15,
+    lat: 29.3, lon: -14.6,
+    tide: { twice: [0.023, 1.95], once: [0.105, 9.72], thrice: [0.062, 2.63] },
     map: { x: 46.3, y: 108.1, label: "left" },
     region: {
       nl: "Breland · The Hilt, monding van de Dagger River",
       en: "Breland · The Hilt, mouth of the Dagger River"
     },
     note: {
-      nl: "The Hilt stuwt het water van de Thunder Sea op, waardoor het getij hier hoger is dan langs de open kust. De torens van Sharn staan hoog op de kliffen. Alleen de havenwijken aan de voet, zoals Cliffside en Grayflood, hebben met het getij te maken. Bij springtij staat het water daar tot hoog tegen de kades.",
-      en: "The Hilt funnels the water of the Thunder Sea, so the tide is higher here than on the open coast. The towers of Sharn stand high on the cliffs. Only the waterfront districts below, such as Cliffside and Grayflood, have to deal with the tide. At spring tide, the water reaches high up the quays."
+      nl: "Sharn heeft een zwak getij. Tussen hoog- en laagwater zit hooguit een paar decimeter. De stad ligt bij een punt waar de getijgolf van de Thunder Sea omheen draait, en daar stijgt en daalt het water nauwelijks. De twee hoogwaters van een dag zijn ongelijk van hoogte en volgen elkaar onregelmatig op, soms na acht uur en soms pas na zestien. In de havenwijken Cliffside en Grayflood merkt men meer van de Dagger River dan van de zee.",
+      en: "Sharn has a weak tide. High and low water differ by a few decimeters at most. The city lies near a point around which the tide of the Thunder Sea turns, and there the water hardly rises or falls. The two high waters of a day are unequal in height and come at irregular intervals, sometimes after eight hours and sometimes only after sixteen. In the waterfront districts of Cliffside and Grayflood, people notice the Dagger River more than the sea."
     }
   },
   {
     id: "korranberg",
     name: "Korranberg",
-    sea: "thunder-sea", lat: 26, lon: 7.6, delay: 0.4,
+    lat: 25.5, lon: 7.4,
+    tide: { twice: [0.124, 1.31], once: [0.032, 4.56], thrice: [0.035, 3.52] },
     map: { x: 84.8, y: 115.3, label: "below" },
     region: {
       nl: "Zilargo · Thunder Sea, aan de voet van de Seawall Mountains",
       en: "Zilargo · Thunder Sea, at the foot of the Seawall Mountains"
     },
     note: {
-      nl: "Korranberg ligt aan de open kust van de Thunder Sea. Het getij is hier regelmatig en niet bijzonder hoog. Wie oudere getijtabellen zoekt, maakt een goede kans in de Library of Korranberg.",
-      en: "Korranberg lies on the open coast of the Thunder Sea. The tide here is regular and not especially high. Anyone looking for older tide tables has a good chance of finding them in the Library of Korranberg."
+      nl: "Korranberg ligt aan de open kust van de Thunder Sea. Het getij is hier zwak: ook bij springtij is het verschil minder dan een halve meter. Wie oudere getijtabellen zoekt, maakt een goede kans in de Library of Korranberg.",
+      en: "Korranberg lies on the open coast of the Thunder Sea. The tide here is weak: even at spring tide, the difference is less than half a meter. Anyone looking for older tide tables has a good chance of finding them in the Library of Korranberg."
     }
   },
   {
     id: "pylas-maradal",
     name: "Pylas Maradal",
-    sea: "thunder-sea", lat: 29.9, lon: 31.8, gain: 1.35, resonance: 3.05, delay: 2.3,
+    lat: 29.3, lon: 31.0,
+    tide: { twice: [0.691, 4.29], once: [0.038, 6.22], thrice: [0.047, 7.14] },
     map: { x: 125.9, y: 106.6 },
     region: {
       nl: "Valenar · oostoever van Kraken Bay",
       en: "Valenar · eastern shore of Kraken Bay"
     },
     note: {
-      nl: "Toen dit gebied nog bij Cyre hoorde, heette de stad Southport en kwamen er vooral smokkelaars en piraten. Tegenwoordig bouwt House Lyrandar hier schepen, die bij hoogwater te water worden gelaten. De stad ligt halverwege Kraken Bay en heeft daardoor een sterk getij. Hoogwater valt kort voor dat in de kop van de baai.",
-      en: "When this region was still part of Cyre, the city was called Southport and was known for its smugglers and pirates. Today House Lyrandar builds ships here and launches them at high water. The city lies halfway up Kraken Bay and has a strong tide as a result. High water comes shortly before it does at the head of the bay."
+      nl: "Toen dit gebied nog bij Cyre hoorde, heette de stad Southport en kwamen er vooral smokkelaars en piraten. Tegenwoordig bouwt House Lyrandar hier schepen, die bij hoogwater te water worden gelaten. De stad ligt aan de buitenkant van Kraken Bay. Het getij is hier veel minder sterk dan in de kop van de baai, en hoogwater valt er ruim twee uur eerder.",
+      en: "When this region was still part of Cyre, the city was called Southport and was known for its smugglers and pirates. Today House Lyrandar builds ships here and launches them at high water. The city lies on the outer part of Kraken Bay. The tide is much weaker here than at the head of the bay, and high water comes more than two hours earlier."
     }
   },
   {
     id: "kraken-bay",
     name: "Kraken Bay",
-    sea: "thunder-sea", lat: 34.6, lon: 23.7, gain: 1.9, resonance: 3.65, delay: 2.7,
+    lat: 33.9, lon: 23.1,
+    tide: { twice: [3.419, 6.82], once: [0.048, 7.03], thrice: [0.039, 4.19] },
     map: { x: 117.1, y: 97.6, label: "below" },
     region: {
       nl: "Thunder Sea · voormalige vlootbasis van Cyre",
       en: "Thunder Sea · former base of Cyre's fleets"
     },
     note: {
-      nl: "Tijdens de Last War lag hier de vloot van Cyre. Het getij in de kop van de baai is het sterkste van Khorvaire. Bij springtij valt een groot deel van de baai droog en komen de wrakken bloot te liggen. Wie ze wil doorzoeken, heeft een paar uur voordat het water terugkomt en moet rekening houden met wezens uit de Mournland.",
-      en: "Cyre kept its fleet here during the Last War. The tide at the head of the bay is the strongest in Khorvaire. At spring tide, much of the bay runs dry and the wrecks are exposed. Anyone who wants to search them has a few hours before the water returns, and should be prepared for creatures from the Mournland."
+      nl: "Tijdens de Last War lag hier de vloot van Cyre. Het getij in de kop van de baai is het sterkste van Khorvaire, en de stroming is navenant. Bij springtij valt een groot deel van de baai droog en komen de wrakken bloot te liggen. Wie ze wil doorzoeken, heeft een paar uur voordat het water terugkomt en moet rekening houden met wezens uit de Mournland.",
+      en: "Cyre kept its fleet here during the Last War. The tide at the head of the bay is the strongest in Khorvaire, and the currents match it. At spring tide, much of the bay runs dry and the wrecks are exposed. Anyone who wants to search them has a few hours before the water returns, and should be prepared for creatures from the Mournland."
     }
   },
   {
     id: "cliffscrape",
     name: "Cliffscrape",
-    sea: "lhazaar-sea", lat: 50.3, lon: 56.7, gain: 3.45,
+    lat: 49.4, lon: 55.4,
+    tide: { twice: [0.283, 2.05], once: [0.113, 17.14], thrice: [0.073, 4.76] },
     map: { x: 169.0, y: 60.2, label: "left" },
     region: {
       nl: "Lhazaar · oostkust, ten oosten van de Mror Holds",
       en: "Lhazaar · eastern coast, east of the Mror Holds"
     },
     note: {
-      nl: "Het water stroomt hier door nauwe geulen tussen de eilanden van de Lhazaar Principalities. Het getij is daardoor hoog en de stroming sterk, vooral halverwege hoog- en laagwater. Lhazaar-kapiteins varen uit rond de kentering. Vreemde schepen kunnen beter een loods aan boord nemen.",
-      en: "The water here runs through narrow channels between the islands of the Lhazaar Principalities. This makes for high tides and strong currents, especially midway between high and low water. Lhazaar captains set out around slack water. Foreign ships are better off taking a pilot aboard."
+      nl: "Het getij komt hier via de zeestraten tussen de eilanden van de Lhazaar Principalities. De twee hoogwaters van een dag verschillen vaak flink, dus het loont om te weten welk van de twee eraan komt. In de nauwste geulen kan de stroming sterk zijn. Lhazaar-kapiteins varen daarom uit rond de kentering. Vreemde schepen kunnen beter een loods aan boord nemen.",
+      en: "The tide arrives here through the straits between the islands of the Lhazaar Principalities. The two high waters of a day often differ considerably, so it pays to know which of the two is coming. Currents can be strong in the narrowest channels. Lhazaar captains therefore set out around slack water. Foreign ships are better off taking a pilot aboard."
     }
   },
   {
     id: "stormhome",
     name: "Stormhome",
-    sea: "bitter-sea", lat: 60.7, lon: 14.9, gain: 1.5,
+    lat: 59.8, lon: 14.6,
+    tide: { twice: [0.225, 8.86], once: [0.006, 0.70], thrice: [0.021, 2.40] },
     map: { x: 97.4, y: 27.8, label: "above" },
     region: {
       nl: "Aundair · monding van de Scions Sound, Bitter Sea",
       en: "Aundair · mouth of the Scions Sound, Bitter Sea"
     },
     note: {
-      nl: "House Lyrandar beheerst sinds 350 YK het weer op het eiland, maar heeft geen invloed op het getij. Bij springtij staat het water hoog in Tidewash, de laagste wijk van de stad. Schepen naar Thaliost varen met de vloed mee de Scions Sound op.",
-      en: "House Lyrandar has controlled the weather on the island since 350 YK, but has no influence on the tide. At spring tide, the water stands high in Tidewash, the lowest ward of the city. Ships bound for Thaliost ride the flood up the Scions Sound."
+      nl: "House Lyrandar beheerst sinds 350 YK het weer op het eiland, maar heeft geen invloed op het getij. Dat is hier bescheiden. Alleen bij springtij merkt Tidewash, de laagste wijk van de stad, er iets van. Schepen naar Thaliost varen met de vloed mee de Scions Sound op.",
+      en: "House Lyrandar has controlled the weather on the island since 350 YK, but has no influence on the tide. The tide is modest here. Only at spring tide does Tidewash, the lowest ward of the city, notice it. Ships bound for Thaliost ride the flood up the Scions Sound."
     }
   },
   {
     id: "thaliost",
     name: "Thaliost",
-    sea: "bitter-sea", lat: 55.4, lon: 15.9, gain: 0.665, delay: 5.6,
+    lat: 54.5, lon: 15.5,
+    tide: { twice: [0.372, 0.85], once: [0.002, 9.46], thrice: [0.058, 4.86] },
     map: { x: 97.7, y: 45.9, label: "left" },
     region: {
       nl: "Thrane · Scions Sound",
       en: "Thrane · Scions Sound"
     },
     note: {
-      nl: "Het getij komt bij Stormhome de Scions Sound binnen en bereikt Thaliost ruim vijf uur later. Het verschil tussen hoog- en laagwater is dan al flink afgenomen, en het water is brak. Schippers passeren de resten van de White Arch Bridge, de verwoeste brug naar Rekkenmark, het liefst bij hoogwater.",
-      en: "The tide enters the Scions Sound at Stormhome and reaches Thaliost more than five hours later. By then the difference between high and low water is much smaller, and the water is brackish. Skippers prefer to pass the remains of the White Arch Bridge, the ruined bridge to Rekkenmark, at high water."
+      nl: "Het getij komt bij Stormhome de Scions Sound binnen en bereikt Thaliost ongeveer vier uur later. In de Sound wordt het water opgestuwd, zodat het verschil tussen hoog- en laagwater hier groter is dan in Stormhome. Schippers passeren de resten van de White Arch Bridge, de verwoeste brug naar Rekkenmark, het liefst bij hoogwater.",
+      en: "The tide enters the Scions Sound at Stormhome and reaches Thaliost about four hours later. The water piles up in the Sound, so the difference between high and low water is greater here than in Stormhome. Skippers prefer to pass the remains of the White Arch Bridge, the ruined bridge to Rekkenmark, at high water."
     }
   },
   {
     id: "crescent-bay",
     name: "Crescent Bay (Yrlag)",
-    sea: "barren-sea", lat: 53.1, lon: -28.8, gain: 1.8,
+    lat: 52.2, lon: -28.2,
+    tide: { twice: [0.855, 4.64], once: [0.033, 11.93], thrice: [0.071, 2.88] },
     map: { x: 21.8, y: 52.9, label: "right" },
     region: {
       nl: "Shadow Marches · westkust",
