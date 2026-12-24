@@ -3,7 +3,7 @@
 // amp    : halve getijslag in meters voor Zarantyr alleen, bij magiefactor 1.
 //          De slag bij springtij is ongeveer 3,2 x amp, bij doodtij ongeveer 1 x amp.
 // lag    : uren tussen de doorgang van een maan (of de zon) en hoogwater ter plaatse.
-// map    : positie op de schematische kaart (x 0-200, y 0-140), niet op schaal;
+// map    : positie op de schematische kaart (x 0-200, y 0-130), niet op schaal;
 //          label (optioneel): "left", "right" (standaard), "above" of "below".
 // region : ligging, per taal (nl, en).
 // note   : korte toelichting voor de DM, per taal (nl, en).
@@ -29,8 +29,8 @@ window.LOCATIONS = [
       en: "Aundair · Lake Galifar"
     },
     note: {
-      nl: "Een zoetwatermeer: het getij is hier een fluistering van een paar centimeter. Wind en Lyrandar-weermagie verplaatsen meer water dan de manen. Parity Lake ademt via het Stanfield Canal gedempt mee.",
-      en: "A freshwater lake: the tide here is a whisper of a few centimeters. Wind and Lyrandar weather magic move more water than the moons do. Parity Lake breathes along, muffled, through the Stanfield Canal."
+      nl: "Het getij op Lake Galifar bedraagt maar enkele centimeters. Een stevige wind of een raincaller van House Lyrandar verplaatst meer water. Via het Stanfield Canal bereikt het getij ook Parity Lake, waar het verschil nog kleiner is. Op Pine Island letten de vissers toch op het doodtij. Volgens de verhalen komen dan bleke, geschubde wezens aan land om kippen en vee te stelen.",
+      en: "The tide on Lake Galifar amounts to a few centimeters. A strong wind or a Lyrandar raincaller moves more water. The tide also reaches Parity Lake through the Stanfield Canal, where the difference is smaller still. The fishermen of Pine Island keep an eye on the neap tide all the same. According to local tales, that is when pale, scaled folk come ashore to steal chickens and livestock."
     }
   },
   {
@@ -44,8 +44,8 @@ window.LOCATIONS = [
       en: "Breland · The Hilt, mouth of the Dagger River"
     },
     note: {
-      nl: "The Hilt is een brede baai die het getij van de Thunder Sea opstuwt. Bij springtij staat het water hoog tegen de kades van Cliffside en Grayflood.",
-      en: "The Hilt is a broad bay that piles up the tide of the Thunder Sea. At spring tide the water stands high against the quays of Cliffside and Grayflood."
+      nl: "The Hilt stuwt het water van de Thunder Sea op, waardoor het getij hier hoger is dan langs de open kust. De torens van Sharn staan hoog op de kliffen. Alleen de havenwijken aan de voet, zoals Cliffside en Grayflood, hebben met het getij te maken. Bij springtij staat het water daar tot hoog tegen de kades.",
+      en: "The Hilt funnels the water of the Thunder Sea, so the tide is higher here than on the open coast. The towers of Sharn stand high on the cliffs. Only the waterfront districts below, such as Cliffside and Grayflood, have to deal with the tide. At spring tide, the water reaches high up the quays."
     }
   },
   {
@@ -59,8 +59,8 @@ window.LOCATIONS = [
       en: "Zilargo · Thunder Sea, at the foot of the Seawall Mountains"
     },
     note: {
-      nl: "Een open kust aan de Thunder Sea met een gewoon, regelmatig getij.",
-      en: "An open coast on the Thunder Sea with an ordinary, regular tide."
+      nl: "Korranberg ligt aan de open kust van de Thunder Sea. Het getij is hier regelmatig en niet bijzonder hoog. Wie oudere getijtabellen zoekt, maakt een goede kans in de Library of Korranberg.",
+      en: "Korranberg lies on the open coast of the Thunder Sea. The tide here is regular and not especially high. Anyone looking for older tide tables has a good chance of finding them in the Library of Korranberg."
     }
   },
   {
@@ -74,8 +74,8 @@ window.LOCATIONS = [
       en: "Valenar · eastern shore of Kraken Bay"
     },
     note: {
-      nl: "Het vroegere Southport, halverwege Kraken Bay. Het opslingerende getij van de baai is hier al flink, zo'n zes tot zeven meter bij springtij, en hoogwater valt kort voor dat aan de kop van de baai.",
-      en: "Formerly Southport, halfway up Kraken Bay. The bay's resonating tide is already strong here, some six to seven meters at spring tide, and high water comes shortly before it does at the head of the bay."
+      nl: "Toen dit gebied nog bij Cyre hoorde, heette de stad Southport en kwamen er vooral smokkelaars en piraten. Tegenwoordig bouwt House Lyrandar hier schepen, die bij hoogwater te water worden gelaten. De stad ligt halverwege Kraken Bay en heeft daardoor een sterk getij. Hoogwater valt kort voor dat in de kop van de baai.",
+      en: "When this region was still part of Cyre, the city was called Southport and was known for its smugglers and pirates. Today House Lyrandar builds ships here and launches them at high water. The city lies halfway up Kraken Bay and has a strong tide as a result. High water comes shortly before it does at the head of the bay."
     }
   },
   {
@@ -89,8 +89,8 @@ window.LOCATIONS = [
       en: "Thunder Sea · former base of Cyre's fleets"
     },
     note: {
-      nl: "Een trechtervormige baai van precies de verkeerde lengte: het getij slingert hier op zoals in de Bay of Fundy, tot ruim tien meter bij springtij. Bij laagwater ligt de halve baai droog, en wat er dan tussen de wrakken rondkruipt, is bijna net zo vreemd als de Mournland.",
-      en: "A funnel-shaped bay of exactly the wrong length: the tide resonates here as in the Bay of Fundy, rising more than ten meters at spring tide. At low water half the bay runs dry, and what crawls among the wrecks then is nearly as strange as the Mournland."
+      nl: "Tijdens de Last War lag hier de vloot van Cyre. Het getij in de kop van de baai is het sterkste van Khorvaire. Bij springtij valt een groot deel van de baai droog en komen de wrakken bloot te liggen. Wie ze wil doorzoeken, heeft een paar uur voordat het water terugkomt en moet rekening houden met wezens uit de Mournland.",
+      en: "Cyre kept its fleet here during the Last War. The tide at the head of the bay is the strongest in Khorvaire. At spring tide, much of the bay runs dry and the wrecks are exposed. Anyone who wants to search them has a few hours before the water returns, and should be prepared for creatures from the Mournland."
     }
   },
   {
@@ -104,8 +104,8 @@ window.LOCATIONS = [
       en: "Lhazaar · eastern coast, east of the Mror Holds"
     },
     note: {
-      nl: "Tussen de eilanden van de Lhazaar wordt het getij opgestuwd en door nauwe geulen geperst, zoals rond de Kanaaleilanden op aarde: bij springtij zo'n zeven tot acht meter verschil, met razende stroming rond halftij. Wie de geulen niet kent, vaart op het verkeerde uur.",
-      en: "Among the Lhazaar islands the tide piles up and is forced through narrow channels, as around the Channel Islands on Earth: seven to eight meters at spring tide, with racing currents around half tide. Those who don't know the channels sail at the wrong hour."
+      nl: "Het water stroomt hier door nauwe geulen tussen de eilanden van de Lhazaar Principalities. Het getij is daardoor hoog en de stroming sterk, vooral halverwege hoog- en laagwater. Lhazaar-kapiteins varen uit rond de kentering. Vreemde schepen kunnen beter een loods aan boord nemen.",
+      en: "The water here runs through narrow channels between the islands of the Lhazaar Principalities. This makes for high tides and strong currents, especially midway between high and low water. Lhazaar captains set out around slack water. Foreign ships are better off taking a pilot aboard."
     }
   },
   {
@@ -119,8 +119,8 @@ window.LOCATIONS = [
       en: "Aundair · mouth of the Scions Sound, Bitter Sea"
     },
     note: {
-      nl: "Tidewash, de laagste wijk, ligt pal aan het water. Lyrandar houdt de stormen weg, maar het getij laat zich niet temmen.",
-      en: "Tidewash, the lowest ward, lies right at the water's edge. Lyrandar keeps the storms away, but the tide will not be tamed."
+      nl: "House Lyrandar beheerst sinds 350 YK het weer op het eiland, maar heeft geen invloed op het getij. Bij springtij staat het water hoog in Tidewash, de laagste wijk van de stad. Schepen naar Thaliost varen met de vloed mee de Scions Sound op.",
+      en: "House Lyrandar has controlled the weather on the island since 350 YK, but has no influence on the tide. At spring tide, the water stands high in Tidewash, the lowest ward of the city. Ships bound for Thaliost ride the flood up the Scions Sound."
     }
   },
   {
@@ -134,8 +134,8 @@ window.LOCATIONS = [
       en: "Thrane · Scions Sound"
     },
     note: {
-      nl: "De getijgolf doet uren over de tocht de Sound op, dus hoogwater komt hier laat. Het water is brak tot zoet.",
-      en: "The tidal wave takes hours to travel up the Sound, so high water comes late here. The water is brackish to fresh."
+      nl: "Het getij komt bij Stormhome de Scions Sound binnen en bereikt Thaliost ruim vier uur later. Het verschil tussen hoog- en laagwater is dan al flink afgenomen, en het water is brak. Schippers passeren de resten van de White Arch Bridge, de verwoeste brug naar Rekkenmark, het liefst bij hoogwater.",
+      en: "The tide enters the Scions Sound at Stormhome and reaches Thaliost more than four hours later. By then the difference between high and low water is much smaller, and the water is brackish. Skippers prefer to pass the remains of the White Arch Bridge, the ruined bridge to Rekkenmark, at high water."
     }
   },
   {
@@ -149,8 +149,8 @@ window.LOCATIONS = [
       en: "Shadow Marches · western coast"
     },
     note: {
-      nl: "Een wijde baai aan de westkust, vol onnatuurlijke rovers. Bij springtij valt een brede strook droog. Geen plek om te wandelen.",
-      en: "A wide bay on the western coast, full of unnatural predators. At spring tide a broad strip falls dry. Not a place for a stroll."
+      nl: "Yrlag is een van de weinige veilige havens aan Crescent Bay. Expedities naar de Demon Wastes vertrekken meestal hiervandaan, net als de schepen met voorraden voor Blood Crescent, de voorpost van House Tharashk aan de overkant. Bij springtij valt langs de baai een brede strook droog. In de baai leven onnatuurlijke roofdieren, dus blijf daar weg.",
+      en: "Yrlag is one of the few safe harbors on Crescent Bay. Most expeditions to the Demon Wastes leave from here, as do the supply ships for Blood Crescent, the House Tharashk outpost across the bay. At spring tide, a wide strip along the bay runs dry. Unnatural predators live in these waters, so stay off it."
     }
   }
 ];
