@@ -27,21 +27,32 @@ Locally: open `site/index.html` directly in a browser.
 | `site/index.html` | Page layout and styles |
 | `site/app.js` | User interface |
 | `site/tides.js` | The tide and moon-phase model |
-| `site/locations.js` | Coastal places and their tide parameters |
+| `site/seas.js` | Seas and large lakes, with the strength and timing of their tides |
+| `site/locations.js` | Coastal places: position, sea, and the effect of the local coast |
 | `site/map.js` | Geometry of the map: coastline, islands, lakes, rivers, mountains, labels |
 | `site/i18n.js` | Page texts in Dutch (`nl`) and English (`en`) |
+| `test/tides.test.js` | Tests for the model, not published |
 
 ## Adding or changing places
 
-Everything is in `site/locations.js`. Per place:
+Places are in `site/locations.js`. The model covers all of Eberron, so a place can be anywhere:
 
-- `amp`: half the tidal range in meters from Zarantyr alone, at magic factor 1
-  (the spring tide range is about 3.2 × `amp`, the neap tide range about 1 × `amp`)
-- `lag`: hours between a moon passing overhead and high water at that place
+- `sea`: the sea the place lies on, from `site/seas.js`
+- `lat`, `lon`: latitude (north positive) and longitude (east positive, Passage is at 0)
+- `gain`: how much the coast raises the tide, 1 by default, higher in a bay that narrows
+- `resonance`: extra amplification in a resonating bay, 1 by default
+- `delay`: extra hours before high water arrives, compared to the sea, 0 by default
 - `map`: position on the schematic map (`x` 0–200, `y` 0–130, not to scale), with an optional
   `label` side: `left`, `right` (default), `above` or `below`
 - `region` and `note`: location and a short note for the DM, each with a Dutch (`nl`) and
   an English (`en`) text
+
+A place without `map` appears in the list but not on the map.
+
+Seas are in `site/seas.js`. Each has an `amp`, half the tidal range in meters from Zarantyr alone
+on an open coast at the equator, and a `lag`, the hours between a moon passing overhead and high
+water. For a place, half the range is `amp × gain × resonance × cos²(lat)`. The spring tide range
+is about 3.2 times that.
 
 The sourcebooks don't describe the tides, so these values are estimates based on the shape of the
 coast. The tide is higher in a bay that narrows than on an open coast, and barely noticeable on a
@@ -49,7 +60,10 @@ lake. In a bay of about a quarter of a tidal wavelength (around 250 km at a dept
 tide resonates. This is the case in Kraken Bay, and on Earth in the Bay of Fundy. Narrow channels
 between islands, as around Cliffscrape, also cause high tides and strong currents.
 
-After a change: commit and push.
+The latitudes are estimates too: Sharn lies in the tropics, Stormhome on a cold sea, and the other
+places are placed between them.
+
+After a change, run `node --test` (Node 20 or later), then commit and push.
 
 ## Sharing
 
@@ -72,8 +86,16 @@ The moon phases follow the Eberron Cosmology / Calendar Tool by Wizards of the C
 moon has a cycle of a fixed number of weeks, and all moons were full on 1 Zarantyr −2202 YK. By
 this reckoning, Rhaan is full on 15 Therendor 1000 YK, the Night of the Mirror Moon in Passage.
 
-The model assumes that the moons stay above the equator, so the two high waters of a day are
-almost equal. Times are local solar time.
+Zarantyr orbits at about 5.4 times the radius of Eberron, taking the 16,500 mile circumference
+from the world map in the *Eberron Campaign Setting*. It therefore pulls noticeably harder on the
+near side of the planet than on the far side, and the two high waters of a day differ. The
+difference is largest at the equator and almost disappears around 40 degrees latitude.
+
+The model assumes that the moons stay above the equator, like the Ring of Siberys. Times are local
+solar time.
+
+The page also shows the highest spring tide of the year and the next great conjunction, when the
+heaviest moons are full or new at almost the same time. This happens about once every twelve years.
 
 See `site/tides.js` and "How these tables are calculated" at the bottom of the page for details.
 

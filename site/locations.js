@@ -1,28 +1,34 @@
 // Kustplaatsen. Voeg hier een plaats toe om hem in de pagina te krijgen.
 //
-// amp    : halve getijslag in meters voor Zarantyr alleen, bij magiefactor 1.
-//          De slag bij springtij is ongeveer 3,2 x amp, bij doodtij ongeveer 1 x amp.
-// lag    : uren tussen de doorgang van een maan (of de zon) en hoogwater ter plaatse.
-// map    : positie op de schematische kaart (x 0-200, y 0-130), niet op schaal;
-//          label (optioneel): "left", "right" (standaard), "above" of "below".
-// region : ligging, per taal (nl, en).
-// note   : korte toelichting voor de DM, per taal (nl, en).
+// sea       : de zee uit seas.js waar de plaats aan ligt.
+// lat, lon  : breedtegraad (noord positief) en lengtegraad (oost positief). Passage ligt op
+//             lengtegraad 0. De maanstanden gelden voor die meridiaan.
+// gain      : opstuwing door de kust, standaard 1. Hoger in een baai die smaller wordt.
+// resonance : opslingering, standaard 1. Alleen voor baaien van ongeveer een kwart golflengte;
+//             versterkt het gewone getij van tweemaal per dag en niet het verschil tussen de twee.
+// delay     : extra uren vertraging ten opzichte van de zee, standaard 0.
+// map       : positie op de schematische kaart (x 0-200, y 0-130), niet op schaal;
+//             label (optioneel): "left", "right" (standaard), "above" of "below".
+//             Een plaats zonder map staat wel in de lijst en niet op de kaart.
+// region    : ligging, per taal (nl, en).
+// note      : korte toelichting voor de DM, per taal (nl, en).
 //
-// Alle waarden zijn verzonnen op basis van de geografie: een trechtervormige baai
-// versterkt het getij, een open kust geeft een gewoon getij, een meer bijna niets.
+// De halve getijslag voor Zarantyr is sea.amp x gain x resonance x cos(lat)^2. De slag bij
+// springtij is ongeveer 3,2 keer dat getal.
 //
-// Samenhang van lag: langs de zuidkust (Thunder Sea) loopt de getijgolf van west naar oost,
-// dus Sharn (1,8) -> Korranberg (2,2) -> Pylas Maradal (4,1) -> kop van Kraken Bay (4,5).
-// In een opslingerende baai valt hoogwater overal ongeveer tegelijk. In de Scions Sound
-// doet de golf zo'n vier uur over de geul van Stormhome (5,2) naar Thaliost (9,5).
-// De Bitter Sea, Lhazaar Sea en Barren Sea zijn aparte bekkens met hun eigen tijden.
+// De breedtegraden zijn geschat. Sharn ligt in de tropen en Stormhome in een koude zee; de andere
+// plaatsen zijn daar op de kaart tussen geplaatst. Vervang ze zodra er een wereldkaart is.
+//
+// Samenhang van de tijden: langs de zuidkust (Thunder Sea) loopt de getijgolf van west naar oost,
+// dus Sharn -> Korranberg -> Pylas Maradal -> kop van Kraken Bay. In een opslingerende baai valt
+// hoogwater overal ongeveer tegelijk. In de Scions Sound doet de golf ruim vier uur over de geul
+// van Stormhome naar Thaliost.
 
 window.LOCATIONS = [
   {
     id: "passage",
     name: "Passage",
-    amp: 0.04,
-    lag: 3.0,
+    sea: "lake-galifar", lat: 40.5, lon: 0,
     map: { x: 71.8, y: 57.2 },
     region: {
       nl: "Aundair · Lake Galifar",
@@ -36,8 +42,7 @@ window.LOCATIONS = [
   {
     id: "sharn",
     name: "Sharn",
-    amp: 1.10,
-    lag: 1.8,
+    sea: "thunder-sea", lat: 24, lon: -10.7, gain: 2,
     map: { x: 46.3, y: 108.1, label: "left" },
     region: {
       nl: "Breland · The Hilt, monding van de Dagger River",
@@ -51,8 +56,7 @@ window.LOCATIONS = [
   {
     id: "korranberg",
     name: "Korranberg",
-    amp: 0.55,
-    lag: 2.2,
+    sea: "thunder-sea", lat: 21.7, lon: 5.5, delay: 0.4,
     map: { x: 84.8, y: 115.3, label: "below" },
     region: {
       nl: "Zilargo · Thunder Sea, aan de voet van de Seawall Mountains",
@@ -66,8 +70,7 @@ window.LOCATIONS = [
   {
     id: "pylas-maradal",
     name: "Pylas Maradal",
-    amp: 2.10,
-    lag: 4.1,
+    sea: "thunder-sea", lat: 24.5, lon: 22.7, gain: 1.3, resonance: 3, delay: 2.3,
     map: { x: 125.9, y: 106.6 },
     region: {
       nl: "Valenar · oostoever van Kraken Bay",
@@ -81,8 +84,7 @@ window.LOCATIONS = [
   {
     id: "kraken-bay",
     name: "Kraken Bay",
-    amp: 3.20,
-    lag: 4.5,
+    sea: "thunder-sea", lat: 27.4, lon: 19, gain: 1.8, resonance: 3.5, delay: 2.7,
     map: { x: 117.1, y: 97.6, label: "below" },
     region: {
       nl: "Thunder Sea · voormalige vlootbasis van Cyre",
@@ -96,8 +98,7 @@ window.LOCATIONS = [
   {
     id: "cliffscrape",
     name: "Cliffscrape",
-    amp: 2.40,
-    lag: 4.0,
+    sea: "lhazaar-sea", lat: 39.5, lon: 40.8, gain: 3.4,
     map: { x: 169.0, y: 60.2, label: "left" },
     region: {
       nl: "Lhazaar · oostkust, ten oosten van de Mror Holds",
@@ -111,8 +112,7 @@ window.LOCATIONS = [
   {
     id: "stormhome",
     name: "Stormhome",
-    amp: 0.75,
-    lag: 5.2,
+    sea: "bitter-sea", lat: 50, lon: 10.8, gain: 1.5,
     map: { x: 97.4, y: 27.8, label: "above" },
     region: {
       nl: "Aundair · monding van de Scions Sound, Bitter Sea",
@@ -126,8 +126,7 @@ window.LOCATIONS = [
   {
     id: "thaliost",
     name: "Thaliost",
-    amp: 0.45,
-    lag: 9.5,
+    sea: "bitter-sea", lat: 44, lon: 10.9, gain: 0.72, delay: 4.3,
     map: { x: 97.7, y: 45.9, label: "left" },
     region: {
       nl: "Thrane · Scions Sound",
@@ -141,8 +140,7 @@ window.LOCATIONS = [
   {
     id: "crescent-bay",
     name: "Crescent Bay (Yrlag)",
-    amp: 1.30,
-    lag: 2.6,
+    sea: "barren-sea", lat: 41.9, lon: -21, gain: 1.8,
     map: { x: 21.8, y: 52.9, label: "right" },
     region: {
       nl: "Shadow Marches · westkust",

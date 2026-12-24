@@ -40,9 +40,11 @@
 
   // ---------- opmaak ----------
   const loc = () => LOCS.find((l) => l.id === state.loc) || LOCS[0];
-  function useCm() { return loc().amp * state.factor < 0.3; }
-  function fmtHeight(units) {
-    const m = units * loc().amp * state.factor;
+  const sites = {};
+  const site = () => sites[loc().id] || (sites[loc().id] = T.site(loc(), window.SEAS));
+  function useCm() { return site().amp * state.factor < 0.3; }
+  function fmtHeight(meters) {
+    const m = meters * state.factor;
     if (useCm()) return (m * 100).toLocaleString(tr().locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " cm";
     return m.toLocaleString(tr().locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + " m";
   }
@@ -94,7 +96,8 @@
 
   // ---------- dag ----------
   function renderDay(dayN, kind) {
-    const L = loc();
+    const L = loc(), S = site();
+    const unit = S.amp || 0.001;              // schaal van de grafiek: de halve slag voor Zarantyr
     $("dayTitle").innerHTML = dateLabel(state.year, state.month, state.day) +
       (kind ? `<span class="badge ${kind}">${tr()[kind]}</span>` : "") +
       (isMirrorMoon(dayN) ? `<span class="badge magic">${tr().mirrorMoon}</span>` : "");
@@ -104,13 +107,13 @@
     // curve
     const curveW = $("curve").getBoundingClientRect().width || 1100;
     const W = Math.round(Math.min(1100, Math.max(460, curveW))), H = W < 700 ? 230 : 250, padL = 56, padR = 24, padT = 14, padB = 26;
-    const maxU = 1.8;
+    const maxU = Math.max(1.8, 1.08 * T.maxLevel(S) / unit);
     const x = (h) => padL + (h / 24) * (W - padL - padR);
     const y = (u) => padT + (1 - (u + maxU) / (2 * maxU)) * (H - padT - padB);
     let pts = [];
     for (let i = 0; i <= 288; i++) {
       const t = dayN + i / 288;
-      pts.push(`${x(i / 12).toFixed(1)},${y(T.level(t, L.lag)).toFixed(1)}`);
+      pts.push(`${x(i / 12).toFixed(1)},${y(T.level(t, S) / unit).toFixed(1)}`);
     }
     const area = `M ${x(0)},${y(-maxU)} L ${pts.join(" L ")} L ${x(24)},${y(-maxU)} Z`;
     let svg = "";
@@ -121,15 +124,15 @@
     for (const u of [-1.5, -1, -0.5, 0, 0.5, 1, 1.5]) {
       svg += `<line class="${u === 0 ? "c-zero" : "c-grid"}" x1="${padL}" x2="${W - padR}" y1="${y(u)}" y2="${y(u)}" stroke="${u === 0 ? "#3b4d7d" : "#1f2b4b"}" stroke-width="1" ${u === 0 ? 'stroke-dasharray="4 4"' : ""}/>`;
       if (u !== 0 && Math.abs(u) !== 0.5 && Math.abs(u) !== 1.5)
-        svg += `<text class="c-axis" x="${padL - 6}" y="${y(u) + 4}" fill="#7d87a3" font-size="11" text-anchor="end">${fmtHeight(u).replace(" ", " ")}</text>`;
+        svg += `<text class="c-axis" x="${padL - 6}" y="${y(u) + 4}" fill="#7d87a3" font-size="11" text-anchor="end">${fmtHeight(u * unit).replace(" ", " ")}</text>`;
     }
     svg += `<text class="c-axis" x="${padL - 6}" y="${y(0) + 4}" fill="#7d87a3" font-size="11" text-anchor="end">0</text>`;
     svg += `<path class="c-area" d="${area}" fill="rgba(93,156,201,0.16)"/>`;
     svg += `<polyline class="c-line" points="${pts.join(" ")}" fill="none" stroke="#5d9cc9" stroke-width="2.2"/>`;
 
-    const ex = T.extremes(dayN, L.lag);
+    const ex = T.extremes(dayN, S);
     for (const e of ex) {
-      const hx = x((e.t - dayN) * 24), hy = y(e.v);
+      const hx = x((e.t - dayN) * 24), hy = y(e.v / unit);
       svg += `<circle class="${e.kind === "HW" ? "c-hw" : "c-lw"}" cx="${hx}" cy="${hy}" r="4" fill="${e.kind === "HW" ? "#cfe6f7" : "#7d87a3"}"/>`;
       const ty = e.kind === "HW" ? hy - 9 : hy + 17;
       svg += `<text class="c-label" x="${hx}" y="${ty}" fill="#e9e4d6" font-size="11.5" text-anchor="middle">${e.kind === "HW" ? tr().hw : tr().lw} ${fmtTime(e.t)}</text>`;
@@ -167,9 +170,27 @@
     }
   }
 
+  // ---------- bijzondere dagen ----------
+  const strongest = {};
+  function renderEvents(dayN) {
+    const key = loc().id + state.year;
+    if (!(key in strongest)) strongest[key] = T.strongestDay(state.year, site());
+    const box = $("events"); box.innerHTML = "";
+    const add = (label, n, title) => {
+      if (n == null) return;
+      const d = T.dateFromDay(n);
+      const row = el("div", { title: title || "" }, `<span>${label}</span> `);
+      const b = el("button", { type: "button" }, `${d.day} ${T.MONTHS[d.month - 1]} ${d.year}`);
+      b.addEventListener("click", () => { state.year = d.year; state.month = d.month; state.day = d.day; render(); });
+      row.appendChild(b); box.appendChild(row);
+    };
+    add(tr().strongest(state.year), strongest[key]);
+    add(tr().conjunction, T.nextConjunction(dayN), tr().conjunctionInfo);
+  }
+
   // ---------- maand ----------
   function renderMonth() {
-    const L = loc();
+    const L = loc(), S = site();
     $("monthTitle").textContent = `${T.MONTHS[state.month - 1]} ${state.year} YK · ${L.name}`;
     const body = $("monthBody"); body.innerHTML = "";
     const first = T.dayNumber(state.year, state.month, 1);
@@ -178,14 +199,14 @@
     const rows = [];
     for (let d = 1; d <= 28; d++) {
       const n = first + d - 1;
-      const ex = T.extremes(n, L.lag, 3);
-      const rng = T.dailyRange(n, L.lag);
+      const ex = T.extremes(n, S, 3);
+      const rng = T.dailyRange(n, S);
       cache.set(n, rng);
       maxRange = Math.max(maxRange, rng);
       rows.push({ d, n, ex, rng });
     }
     for (const r of rows) {
-      const kind = T.tideKind(r.n, L.lag, cache);
+      const kind = T.tideKind(r.n, S, cache);
       const cells = [];
       // vul vier kolommen in volgorde HW, LW, HW, LW; sla een plek over als de dag met LW begint
       const slots = [null, null, null, null];
@@ -279,10 +300,11 @@
     saveState();
     const dayN = T.dayNumber(state.year, state.month, state.day);
     const cache = new Map();
-    const kind = T.tideKind(dayN, loc().lag, cache);
+    const kind = T.tideKind(dayN, site(), cache);
     renderDay(dayN, kind);
     renderMap();
     renderMoons(dayN);
+    renderEvents(dayN);
     renderMonth();
   }
   function shiftDay(delta) {
@@ -315,7 +337,7 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       const dayN = T.dayNumber(state.year, state.month, state.day);
-      renderDay(dayN, T.tideKind(dayN, loc().lag, new Map()));
+      renderDay(dayN, T.tideKind(dayN, site(), new Map()));
     }, 150);
   });
   window.addEventListener("hashchange", () => { Object.assign(state, loadState()); render(); });
